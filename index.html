@@ -137,6 +137,7 @@ h1,h2,.d{font-family:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif;fo
 @media(prefers-reduced-motion:reduce){#call.go{animation:none}}
 #hcs button i,#sgs button i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:3px;vertical-align:-1px;box-shadow:0 0 0 1.5px #2a121088}#hcs[hidden],#sgs[hidden]{display:none}
 .hd #chb,#es #chb2{flex:none;height:44px;padding:0 11px;border-radius:12px;background:var(--sun);color:var(--ink);font:800 14px "M PLUS Rounded 1c",sans-serif;white-space:nowrap}#es #chb2{height:26px;align-self:center;font-size:13px}
+#mig p{margin:0 0 8px;font-size:13px}#mgh{display:flex;align-items:center;gap:8px;margin-bottom:6px}#mgh h2{flex:1;margin:0;font-size:20px}#mclose{flex:none;height:36px;padding:0 12px;border-radius:10px;background:#f1e2cb;font-weight:800;font-size:13px}#mig textarea{display:block;width:100%;resize:none;border:2px solid #d9c3a0;border-radius:10px;background:#fff;color:var(--ink);font:16px/1.3 monospace;padding:6px 8px;word-break:break-all;touch-action:pan-y;-webkit-user-select:text;user-select:text}#mcopy,#mgo{width:100%;height:44px;margin:6px 0 12px;border-radius:12px;font-weight:800;font-size:16px;background:var(--sun)}#mgo{background:var(--red);color:#fff}#mig button:disabled{opacity:.45}#mig #mmsg{position:sticky;bottom:0;background:var(--paper);min-height:36px;margin:0;font-weight:800}
 #chars{z-index:3}#cht{display:flex;align-items:center;gap:8px;margin-bottom:8px}#cht h2{margin:0;flex:1;min-width:0;font-size:20px;white-space:nowrap}#cht small{font:800 13px "M PLUS Rounded 1c",sans-serif;margin-left:8px}#cclose{flex:none;height:36px;padding:0 12px;border-radius:10px;background:#f1e2cb;font-weight:800;font-size:13px}
 #csave{width:100%;height:46px;border-radius:14px;background:var(--sun);color:var(--ink);font-weight:800;font-size:16px;margin-bottom:8px}
 #cfl{display:flex;gap:6px;margin-bottom:6px}#cfl .nm{height:38px;font-size:16px}#cfl select{flex:none;width:112px;height:38px;border-radius:10px;border:0;background:#f1e2cb;color:var(--ink);font:800 13px "M PLUS Rounded 1c",sans-serif;padding:0 8px}
@@ -195,7 +196,14 @@ h1,h2,.d{font-family:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif;fo
   <div class="hd"><input class="nm" id="rq" maxlength="16" autocomplete="off" spellcheck="false" placeholder="名前を書いて探す" aria-label="名前を書いて探す"><div id="rsx"><button data-i="0" id="rs0">男子</button><button data-i="1" id="rs1">女子</button></div></div>
   <div id="rev"><button data-i="0" id="re0">100m</button><button data-i="1" id="re1">60m</button><button data-i="2" id="re2">200m</button><button data-i="3" id="re3">4×100m</button><button data-i="4" id="re4">50m</button></div>
   <div id="rfl"><select id="r-who" aria-label="だれの記録か"><option value="0">相手もふくむ全員</option><option value="1">操作した選手だけ</option></select><select id="r-off" aria-label="参考記録"><option value="0">公認記録だけ</option><option value="1">爆風と高地もふくむ</option></select></div>
-  <div id="rbest" hidden></div><ol id="rlist"></ol><div id="rdl"><button id="rdel"></button><button id="rundo" hidden>もとにもどす</button></div>
+  <div id="rbest" hidden></div><ol id="rlist"></ol><div id="rdl"><button id="rdel"></button><button id="rmig">引き継ぎ</button><button id="rundo" hidden>もとにもどす</button></div>
+</section>
+<section class="sheet" id="mig" hidden>
+  <div id="mgh"><h2>記録の引き継ぎ</h2><button id="mclose">とじる</button></div>
+  <p>記録は、開いたURLとブラウザごとに保存されます。別のURLやスマホに移すときに使います。</p>
+  <h2>1. 移す前のゲームでコピー</h2><textarea id="mout" readonly rows="2" aria-label="この画面の記録のコード"></textarea><button id="mcopy">記録をコピー</button>
+  <h2>2. 移した先のゲームで読み込む</h2><textarea id="min" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに貼り付ける" aria-label="記録のコードを貼り付ける"></textarea><button id="mgo">記録を読み込む</button>
+  <p id="mmsg" aria-live="polite"></p>
 </section>
 <section class="sheet" id="chars" hidden>
   <div id="cht"><h2>保存したキャラ<small id="ccnt"></small></h2><button id="cclose">とじる</button></div>
@@ -917,7 +925,7 @@ function entryUI(){$('et').textContent=multi()?`${rn()} ${grp().length==me.np?'�
 function moveLane(d){const a=ei,b=(a+d+8)%8,x=pickAt(a),y=pickAt(b),put=(l,i)=>l==hero0?me.lane=i:l.lane=i;put(x,b);put(y,a);ei=b;lineup.sort((p,q)=>p.lane-q.lane);saveRos();save();entryUI()}
 
 const say=(s,c='')=>{const e=$('call');e.className='d';e.textContent=s;void e.offsetWidth;e.className='d '+c};
-const show=(...ids)=>{for(const i of['menu','result','pad','bar','clock','ttl','wind','rd','rp','live','camp','entry','intro','cap','story','rank','chars','pskip'])$(i).hidden=!ids.includes(i);document.body.classList.toggle('menu',state=='menu');$('quit').hidden=!(story()&&(ids.includes('intro')||ids.includes('rd')&&!ids.includes('rp')));$('rbtn2').hidden=!['menu','camp','story'].some(i=>ids.includes(i));$('quit').textContent='やめる';delete $('quit').dataset.ok};
+const show=(...ids)=>{for(const i of['menu','result','pad','bar','clock','ttl','wind','rd','rp','live','camp','entry','intro','cap','story','rank','chars','mig','pskip'])$(i).hidden=!ids.includes(i);document.body.classList.toggle('menu',state=='menu');$('quit').hidden=!(story()&&(ids.includes('intro')||ids.includes('rd')&&!ids.includes('rp')));$('rbtn2').hidden=!['menu','camp','story'].some(i=>ids.includes(i));$('quit').textContent='やめる';delete $('quit').dataset.ok};
 function toMenu(){menuV=9;mode='quick';hush();useCup(CUPS[me.cup]);yearUp=0;state='menu';newMeet();grps=[[1]];pls=[];mates=[];hero=newRunner(mine(),0,1);hero.x=20;hero.v=9;runners=[hero];confetti=[];parts=[];cam=20;say('');show('menu','ttl')}
 /* ---- 育成 ---- 1年=24週。大会の週は、出るか練習するかを選ぶ。能力は0〜100で走りの計算にそのまま効く */
 const MOODS=['絶不調','不調','普通','好調','絶好調'];
@@ -971,7 +979,9 @@ const RKEY='dash100recs',rName=s=>s.normalize('NFKC').replace(/\s+/g,''),rDay=l=
 function rLoad(){if(RB)return;RB={};try{const q=JSON.parse(localStorage.getItem(RKEY)||'null');if(q&&typeof q=='object'){for(const k in q)if(/^[0-4]-[01]$/.test(k)&&Array.isArray(q[k]))RB[k]=q[k].filter(a=>Array.isArray(a)&&typeof a[0]=='string'&&a[1]>0);return}
   // はじめて開いたとき: ストーリーで走った記録を取りこむ。このころは風を残していなかった
   for(const x of[0,1]){const h=JSON.parse(localStorage.getItem('dash100story'+(x?'F':''))||'null');for(const a of h?.hist||[])if(a[3]!=3&&a[5]<90)(RB[a[3]+'-'+x]||=[]).push([rName(me.name||nameOf(me.nat,x,0,0).name),a[5],null,MK(a[2])?.n||'',`${a[0]}歳 ${mLab(a[1])}`,1,NATIONS[me.nat].k,a[8]?'参考':'',a[0]])}}catch{}rSave()}
-const rSave=()=>{try{localStorage.setItem(RKEY,JSON.stringify(RB))}catch{}};
+/* 記録ができたら、空き容量が足りないときも消さないようブラウザに頼む */
+let asked=false;const askKeep=()=>{if(asked)return;asked=true;try{navigator.storage?.persist?.().catch(()=>{})}catch{}};
+const rSave=()=>{askKeep();try{localStorage.setItem(RKEY,JSON.stringify(RB))}catch{}};
 const rRow=(l,t,w,h,offBy)=>[rName(l.tm&&relay()?l.co?'連合チーム':(l.ck||NATIONS[l.nat]).n:l.name),t,w,cupName+' '+ROUNDS[round].n,rDay(l),h?1:0,(l.ck||NATIONS[l.nat]).k,offBy,l.age||0,...(l.tm&&relay()?[teamOf(l).map(q=>rName(q.name))]:[])];
 /* 操作した選手は1人50件、相手は1人3件まで。相手は速い150人を残す */
 function rAdd(rows){rLoad();const k=evi()+'-'+me.sex,A=(RB[k]||[]).concat(rows).sort((a,b)=>a[1]-b[1]),n={},hu=new Set(A.filter(a=>a[5]).map(a=>a[0]));let c=0;
@@ -1690,7 +1700,7 @@ function draw(){if(!W)return;g.setTransform(dpr,0,0,dpr,0,0);const d3=v3()&&draw
  g.save();
  if(intro){const[side,cx]=sideOf($('intro')),free=side?Hh:Hh-$('intro').offsetHeight,gy=free-(side?24:22),gr=ground(iv.l),z=max(clamp(free*.5/(U*mix(1.08,.8,iv.l/7)*2),1.05,2.3),gy/gr+.01);heroX=cx-iv.l*shear;g.translate(cx,gy);g.scale(z,z);g.translate(-cx,-gr)}
  else if(pty||state=='foul'){const z=mix(1,W>Hh?1.35:1.2,ss(ptT/.8)),by=ground(fi);heroX=W*(W>Hh?.45:.45)-fi*shear;const X=heroX+fi*shear,Y=clamp(Hh*.76,Hh-(Hh-by)*z,by*z);g.translate(X,Y);g.scale(z,z);g.translate(-X,-by)}
- else if(menu||state=='result'){const sh=$(menu?['menu','camp','entry','story','rank','chars'].find(i=>!$(i).hidden)||'menu':'result'),[side,cx0,tall]=sideOf(sh),free=side?Hh:Hh-sh.offsetHeight,by0=ground(menu?0:hero.i),cx=side||sh.id!='menu'||$('ttl').hidden?cx0:W*.64;zoom=menu?clamp(tall?min((by0-64)*.94/(U*2.2),cx*2/(U*1.75)):(free-(side?70:64))*.94/(U*2.4),.7,2.4):1;const gy=tall?by0:free-(side?26:24);heroX=cx-(menu?0:hero.i)*shear;const by=ground(menu?0:hero.i);if(menu||by>gy){g.fillStyle='#1d6233';g.fillRect(0,0,W,Hh);g.translate(0,gy-by)}}
+ else if(menu||state=='result'){const sh=$(menu?['menu','camp','entry','story','rank','chars','mig'].find(i=>!$(i).hidden)||'menu':'result'),[side,cx0,tall]=sideOf(sh),free=side?Hh:Hh-sh.offsetHeight,by0=ground(menu?0:hero.i),cx=side||sh.id!='menu'||$('ttl').hidden?cx0:W*.64;zoom=menu?clamp(tall?min((by0-64)*.94/(U*2.2),cx*2/(U*1.75)):(free-(side?70:64))*.94/(U*2.4),.7,2.4):1;const gy=tall?by0:free-(side?26:24);heroX=cx-(menu?0:hero.i)*shear;const by=ground(menu?0:hero.i);if(menu||by>gy){g.fillStyle='#1d6233';g.fillRect(0,0,W,Hh);g.translate(0,gy-by)}}
  else if(rpl&&rp.cam!=2){const z=1.28,by=ground(0);g.translate(heroX,by);g.scale(z,z);g.translate(-heroX,-by-Hh*.015)}
  else if(!calm&&v>6){const a=f*3,hit=exp(-(((hero.ph*2)%1+1)%1)*7)*f*5*(1-hero.z);g.translate((random()-.5)*a,(random()-.5)*a+hit)}
  venue(v,now);warp();const balls=[];if(state=='result')for(const p of phos)if(p.bg)drawPho(p,U*.8);
@@ -1815,6 +1825,39 @@ $('sauto').onclick=()=>{autoPlan();keepS();sTab=0;sSel(S.sel)};$('skit').onclick
 $('chb').onclick=()=>openChars(tgt,$('tab1').hidden,'menu');$('cclose').onclick=closeChars;$('csave').onclick=()=>chSave(false);$('cover').onclick=()=>{const b=$('cover');if(b.dataset.ok)return chSave(true);b.dataset.ok=1;b.textContent='本当に?'};$('cdel').onclick=chDel;$('cuse').onclick=chUse;
 $('cundo').onclick=()=>{const f=cUndo;if(!f||!f())return;cUndo=null;cSel=null;charsUI();$('cmsg').textContent='元にもどした。'};$('clist').onclick=e=>{const b=e.target.closest('button');if(b){cSel=+b.dataset.i==cSel?null:+b.dataset.i;$('cmsg').textContent='';chBtns()}};$('clist').ondblclick=e=>{const b=e.target.closest('button');if(b){cSel=+b.dataset.i;chUse()}};$('cord').onchange=charsUI;$('cq').oninput=e=>{if(!e.isComposing)charsUI()};$('cq').addEventListener('compositionend',charsUI);$('cq').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)e.target.blur()};
 $('es').insertAdjacentHTML('beforeend','<button id="chb2">保存したキャラ</button>');$('chb2').onclick=()=>{const l=selM();openChars(l==hero0?null:l.src||l,relay()&&l!=pickAt(ei)&&!l.src,'entry')};
+/* ---- 引き継ぎ ---- 記録はブラウザのURLごとにしか残らないので、文字(コード)にして別のURLや端末へ移せるようにする。
+   読み込みは上書きせず、いまある記録と合わせる */
+const MKEYS=['renda100','dash100recs','dash100chars','dash100career','dash100careerF','dash100story','dash100storyF'];
+const mPipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S('deflate-raw'))).arrayBuffer());
+async function mCode(){save();rLoad();const o={};for(const k of MKEYS){const v=localStorage.getItem(k);if(v)o[k]=JSON.parse(v)}
+ let u=new TextEncoder().encode(JSON.stringify(o)),h='DASH0:';try{u=await mPipe(u,CompressionStream);h='DASH1:'}catch{}
+ let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode(...u.subarray(i,i+8192));return h+btoa(b)}
+/* 読めないコードなら例外。文字列の中のタグに使える記号は落とす */
+async function mParse(t){t=t.replace(/\s+/g,'');const h=t.slice(0,6);if(h!='DASH0:'&&h!='DASH1:')throw 0;let u=Uint8Array.from(atob(t.slice(6)),c=>c.charCodeAt(0));if(h=='DASH1:')u=await mPipe(u,DecompressionStream);
+ const o=JSON.parse(new TextDecoder().decode(u),(k,v)=>typeof v=='string'?v.replace(/[<>"]/g,''):v);if(!plainO(o)||!MKEYS.some(k=>o[k]))throw 0;return o}
+const plainO=o=>!!o&&typeof o=='object'&&!Array.isArray(o),mMin=(a,b)=>min(a||99,b||99);
+/* PBは速いほう、SBは新しい年のほう(同じ年なら速いほう) */
+function mBest(a,b){a=plainO(a)?a:{};b=plainO(b)?b:{};const o={...a};for(const k of['pb','ub'])if(a[k]||b[k])o[k]=mMin(a[k],b[k]);
+ const ya=a.y||0,yb=b.y||0;if(yb>ya){o.y=b.y;o.sb=b.sb}else if(yb==ya&&(a.sb||b.sb))o.sb=mMin(a.sb,b.sb);return o}
+const mEach=(a,b,f)=>{const o={...(plainO(a)?a:{})};for(const k in plainO(b)?b:{})o[k]=k in o?f(o[k],b[k]):b[k];return o};
+const mFar={dash100career:c=>c.y*24+c.w,dash100story:s=>s.age*1e4+s.m*100+(s.hist?.length||0)};
+/* a=この画面の記録, b=読み込む記録 */
+function mMerge(k,a,b){if(!b)return a;if(!a)return b;
+ if(k=='renda100')return{...a,...b,q:[0,1].map(i=>mBest(a.q?.[i],b.q?.[i])),xq:mEach(a.xq,b.xq,mBest),xw:mEach(a.xw,b.xw,mMin),wrs:[0,1].map(i=>mMin(a.wrs?.[i],b.wrs?.[i])),ros:{...a.ros,...b.ros}};
+ if(k=='dash100recs')return mEach(a,b,(x,y)=>{const s=new Set(x.map(r=>JSON.stringify(r)));return[...x,...y.filter(r=>!s.has(JSON.stringify(r)))].sort((p,q)=>p[1]-q[1])});
+ if(k=='dash100chars'){const s=new Set(a.map(c=>c.id));return[...a,...b.filter(c=>!s.has(c?.id))].slice(0,CMAX)}
+ const f=mFar[k.replace(/F$/,'')];return f(b)>f(a)?b:a}
+async function mLoad(t){let o;try{o=await mParse(t)}catch{return'コードを読み取れませんでした。最初から最後まで全部コピーできているか確かめてください。'}
+ const old=MKEYS.map(k=>localStorage.getItem(k));
+ try{MKEYS.forEach((k,i)=>{if(o[k])localStorage.setItem(k,JSON.stringify(mMerge(k,JSON.parse(old[i]||'null'),o[k])))})}
+ catch{try{MKEYS.forEach((k,i)=>old[i]==null?localStorage.removeItem(k):localStorage.setItem(k,old[i]))}catch{}return'読み込めませんでした。いまの記録はそのままです。'}
+ try{sessionStorage.setItem('dash100mig','1')}catch{}location.reload();return''}
+async function openMig(msg=''){$('mmsg').textContent=msg;$('min').value='';$('mout').value='';$('mcopy').disabled=true;show('mig','ttl');try{$('mout').value=await mCode();$('mcopy').disabled=false}catch{$('mmsg').textContent='このブラウザでは記録を保存できない設定になっています。'}}
+$('rmig').onclick=()=>openMig();$('mclose').onclick=()=>{show('rank','ttl');rankUI()};
+$('mcopy').onclick=async()=>{const t=$('mout');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch{t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch{}}
+ $('mmsg').textContent=ok?'コピーしました。移したい先のゲームで、同じ画面の下の欄に貼り付けてください。':'コピーできませんでした。上の欄を長押しして「すべて選択」、「コピー」をしてください。'};
+$('mgo').onclick=async()=>{const b=$('mgo');if(!$('min').value.trim()){$('mmsg').textContent='先にコードを貼り付けてください。';return}b.disabled=true;const m=await mLoad($('min').value);if(m)$('mmsg').textContent=m;b.disabled=false};
+try{if(sessionStorage.getItem('dash100mig')){sessionStorage.removeItem('dash100mig');setTimeout(()=>{openRank();openMig('読み込みました。「とじる」を押すとランキングで確かめられます。')},0)}}catch{}
 $('rbtn2').onclick=openRank;$('rclose').onclick=closeRank;$('rback').onclick=()=>{rk0.q='';$('rq').value='';rankUI()};
 $('rq').oninput=e=>{if(!e.isComposing){rk0.q=e.target.value;rankUI()}};$('rq').addEventListener('compositionend',e=>{rk0.q=e.target.value;rankUI()});$('rq').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)e.target.blur()};
 for(const[id,k]of[['rev','ev'],['rsx','sex']])$(id).onclick=e=>{const b=e.target.closest('button');if(b){rk0[k]=+b.dataset.i;rankUI()}};$('r-who').onchange=e=>{rk0.who=+e.target.value;rankUI()};$('r-off').onchange=e=>{rk0.off=+e.target.value;rankUI()};
