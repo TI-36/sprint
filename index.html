@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>ダッシュ100m決勝</title>
-<meta name="claude:search" content="選手の前を指すとダッシュ、後ろを指すと減速する操作で走る2Dの陸上ゲーム。60m、100m、200m、4×100mリレーから選べ、リレーは走順とバトンパスの腕も問われる。スタミナ配分がタイムを決める。男子と女子、肌の色、髪型、国、身長を選べ、8人それぞれに反応や最高速度や安定感など8つの能力を決められ、市民記録会から世界陸上やオリンピックまで予選、準決勝、決勝と勝ち上がる。1人から6人まで遊べ、天気や時間帯、爆風、高地、国立競技場やベルリンなど実在する会場も選べる。練習と休養で能力を伸ばし大会に挑む育成シミュレーションもある。レース前の選手紹介と声つきの実況があり、レース後はスローやカメラ切り替えのできるリプレイつき。夕暮れのスタジアムと赤いトラック。100m sprint game, track and field, mouse and touch, stamina, replay.">
+<meta name="claude:search" content="選手の前を指すとダッシュ、後ろを指すと減速する操作で走る2Dの陸上ゲーム。60m、100m、200m、4×100mリレーから選べ、リレーは走順とバトンパスの腕も問われる。スタミナ配分がタイムを決める。男子と女子、肌の色、髪型、国、身長を選べ、8人それぞれに反応や最高速度や安定感など10の能力を決められ、市民記録会から世界陸上やオリンピックまで予選、準決勝、決勝と勝ち上がる。1人から6人まで遊べ、天気や時間帯、爆風、高地、国立競技場やベルリンなど実在する会場も選べる。練習と休養で能力を伸ばし大会に挑む育成シミュレーションもある。レース前の選手紹介と声つきの実況があり、レース後はスローやカメラ切り替えのできるリプレイつき。夕暮れのスタジアムと赤いトラック。100m sprint game, track and field, mouse and touch, stamina, replay.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
@@ -146,7 +146,7 @@ h1,h2,.d{font-family:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif;fo
 #cmsg{margin:6px 0;min-height:20px;font-size:13px;font-weight:800;line-height:1.4}#cact{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:6px}#cact button{height:46px;border-radius:12px;background:#f1e2cb;font-weight:800;font-size:14px;white-space:nowrap}#cact #cuse{background:var(--red);color:#fff;font-size:16px}#cact #cundo{background:#a9dbe0}#cact button:disabled{opacity:.4}
 @media(max-height:640px) and (min-width:560px) and (min-aspect-ratio:11/10){.hd #chb{height:36px}#es #chb2{height:21px}#csave{height:36px;margin-bottom:6px}#cht{margin-bottom:5px}#cfl .nm,#cfl select{height:32px}#cact button{height:36px}#clist{height:calc(100vh - 226px)}#cmsg{margin:3px 0;font-size:12px}}
 @media(max-width:420px){#menu .hd label{display:none}#menu:has(#edok:not([hidden])) .hd label{display:block}}
-#hb#hb{gap:5px}#hb#hb button{padding:0 9px;font-size:14px}#two{grid-template-columns:repeat(6,26px) auto!important;align-items:center}#two::after{content:'人';font-size:13px;font-weight:800;padding:0 5px 0 2px}#go{word-break:keep-all;overflow-wrap:anywhere}</style></head><body class="menu">
+#hb#hb{gap:5px}#hb#hb button{padding:0 9px;font-size:14px}#two{grid-template-columns:repeat(6,26px) auto!important;align-items:center}#two::after{content:'人';font-size:13px;font-weight:800;padding:0 5px 0 2px}#go{word-break:keep-all;overflow-wrap:anywhere}@media(min-width:560px){.bars{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 9px}}@media(max-height:640px) and (min-width:560px) and (min-aspect-ratio:11/10){#entry #es label,#entry #es input,#story #st label,#story #st input{height:19px!important}#entry #es .top label,#story #st .top label{height:auto!important}#es #chb2{height:19px;font-size:12px}.bars{font-size:12px;gap:5px 8px}.bars span{letter-spacing:-.1em}#entry #es .num,#story #st .num{height:25px}}@media(max-width:559px){.sheet #ms label,#ms input{height:27px}}</style></head><body class="menu">
 <canvas id="cv" aria-label="スタジアムのトラックを走る選手"></canvas>
 <div id="top">
   <h1 id="ttl">ダッシュ<br>100m決勝</h1><div id="clock" class="d" hidden>0.00</div>
@@ -301,15 +301,17 @@ function vary(l,G,hair=true){const d=(k,p)=>{const c=p.map(v=>G.filter(q=>(q[k]|
 const plain=l=>!l.v&&l.pl==null&&!l.ep&&!l.es&&(l.sex||!l.hair);
 const BEARDS=['なし','無精ひげ','口ひげ','あごひげ','フルひげ'];
 /* 選手の能力(1〜99、限界突破で110まで)。反応時間、走りの速さ、展開のすべてがここから決まる */
-const STATS=['反応','スタート','加速','最高速度','速度維持','スタミナ','安定感','勝負強さ'];
-const LIM=110,FORMS_N=11,okSt=a=>Array.isArray(a)&&a.length==8&&a.every((v,i)=>v>=(i==3?-130:1)&&v<=(i==3?140:LIM));
+const STATS=['反応','スタート','加速','最高速度','速度維持','スタミナ','安定感','勝負強さ','逆襲','大舞台'];
+const LIM=110,FORMS_N=11,
+ // 逆襲と大舞台がなかったころの保存は能力が8つなので、足りないぶんを足す
+ fit10=(a,v=50)=>{if(Array.isArray(a)&&a.length==8)a.push(v,v);return a},okSt=a=>Array.isArray(a)&&fit10(a).length==10&&a.every((v,i)=>v>=(i==3?-130:1)&&v<=(i==3?140:LIM));
 /* 架空の選手名: 名字 / 男子の名前 / 女子の名前。NATIONSと同じ順 */
 const NAMES=['高瀬 森川 速水/颯太 陸/美咲 葵','グラント モリソン リード/デショーン マーロン/ケイラ シャニス','ウォーカー ヘイズ パーカー/ジェイデン マーカス/アリーヤ テイラー','ベネット クラーク ウォード/オリバー ジョージ/エミリー ソフィー','トレンブレ マクラウド ロイ/イーサン ノア/クロエ メーガン','ロッシ コンティ リッチ/マッテオ ルカ/ジュリア キアラ','モロー ルフェーブル ジラール/テオ ユーゴ/カミーユ レア','ベッカー シュルツ ヴォルフ/ヨナス フェリックス/レオニー ハンナ','アルメイダ ソウザ ロシャ/ラファエル チアゴ/ベアトリス ラリッサ','林 周 趙/浩然 俊傑/詩涵 雨桐','パク チェ ハン/ジフン ミンソク/ソヨン ジウ','ンコシ ボタ ドラミニ/タボ シポ/レラト ノムサ','アデバヨ オコエ イベ/チディ エメカ/アダ ンゴジ','キプロノ オチエン ムワンギ/ブライアン ケビン/マーシー ジョイ','モラパ セレツェ ケナ/カボ タト/ネオ ボイトゥメロ','メンサー オウス ボアテン/クワメ コフィ/アマ エフア','ハリス マッケイ ダルトン/ライリー クーパー/マチルダ ゾーイ','デブール ヴィッサー スミット/ダーン セム/サンネ ロッテ','ロール ナイルズ カートライト/デヴォン トレイ/タマラ ケイシー','シャルマ ナイル シン/アルジュン ロハン/プリヤ アニカ'].map(x=>x.split('/').map(y=>y.split(' ')));
 const nameOf=(nat,sex,a,b)=>{const N=NAMES[nat],f=N[0][a],q=N[1+sex][b];return{sn:f,name:nat==0||nat==9?f+q:nat==10?f+'・'+q:q+'・'+f}};
 const SEX=['男子','女子'],WR0=[9.58,10.52];
 /* 体つき bd=[筋肉量0〜100, 股下が身長の何%, 両腕を広げた長さが身長の何%, 筋密度0〜100]。身長は変えず、足が長いほど胴を短くする */
 const BD0=[50,47,102,50],BDR=[[0,100],[40,54],[90,114],[0,100]],okBd=b=>Array.isArray(b)&&(b.length==4||b.length==3&&b.push(50))&&b.every((v,i)=>v>=BDR[i][0]&&v<=BDR[i][1]),legK=l=>(l.bd||BD0)[1]/47;
-let me={tod:0,wx:0,wd:0,al:0,p2s:[null,null],p3s:[null,null],p4s:[null,null],p5s:[null,null],p6s:[null,null],lane:0,np:1,ev:0,vn:0,coop:false,at:{2:[],3:[],4:[],5:[],6:[]},own:{2:[1,2,1,2],3:[1,2,3,1],4:[1,2,3,4],5:[1,2,3,4],6:[1,2,3,4]},tm:[null,null],xq:{},xw:{},sex:0,name:'',skin:2,nat:0,hair:0,beard:0,ep:0,es:0,hc:0,sg:0,kit:0,fm:null,cm:178,bd:[...BD0],st:Array(8).fill(90),ros:{},cup:'world',alt:{hair:7,cm:166,bd:[...BD0]},wrs:[9.58,10.52]},Q=[{},{}],muted=false;
+let me={tod:0,wx:0,wd:0,al:0,p2s:[null,null],p3s:[null,null],p4s:[null,null],p5s:[null,null],p6s:[null,null],lane:0,np:1,ev:0,vn:0,coop:false,at:{2:[],3:[],4:[],5:[],6:[]},own:{2:[1,2,1,2],3:[1,2,3,1],4:[1,2,3,4],5:[1,2,3,4],6:[1,2,3,4]},tm:[null,null],xq:{},xw:{},sex:0,name:'',skin:2,nat:0,hair:0,beard:0,ep:0,es:0,hc:0,sg:0,kit:0,fm:null,cm:178,bd:[...BD0],st:[...Array(8).fill(90),50,50],lo:{},ros:{},cup:'world',alt:{hair:7,cm:166,bd:[...BD0]},wrs:[9.58,10.52]},Q=[{},{}],muted=false;
 const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),year=()=>story()?2014+S.age:new Date().getFullYear();
 /* 種目。d 距離, wr 世界記録[男, 女], k 最高速の倍率, c 100mのタイムからこの種目のタイムを出す式[もと, 傾き]。育成は100mだけ */
 const EVS=[{n:'100m',v:'100メートル',d:100,k:1},{n:'60m',v:'60メートル',d:60,k:.984,wr:[6.34,6.92],c:[[6.34,.65],[6.92,.6]]},{n:'200m',v:'200メートル',d:200,k:.943,wr:[19.19,21.34],c:[[19.25,1.95],[21.36,1.95]]},{n:'4×100m',v:'4かける100メートルリレー',d:400,k:.955,wr:[36.84,40.82],c:[[36.85,3.4],[40.9,3.6]]},{n:'50m',v:'50メートル',d:50,k:.985,wr:[5.56,5.96],c:[[5.55,.5],[5.97,.46]]}];
@@ -345,7 +347,7 @@ const FKEYS=[['s','歩幅',.7,1.35],['t','ももの高さ',.45,1.55],['k','か�
  F0={s:1,t:1,k:1,a:1,e:0,l:0,b:1,h:0,ft:0,ab:0,as:0,tw:1,dr:42,dp:1,st:0,pa:0};
 const okFm=f=>{if(!f||typeof f!='object')return null;const o={};for(const[k,,a,b]of FKEYS)o[k]=Number.isFinite(f[k])?clamp(f[k],a,b):F0[k];return o};
 const okLook=l=>!!l&&okSt(l.st)&&!!NATIONS[l.nat]&&!!SKINS[l.skin]&&FORMS_N>l.form&&!!HAIRS[l.hair]&&l.cm>140&&typeof l.name=='string'&&typeof l.sn=='string'&&(!l.bd||okBd(l.bd));
-try{const s=JSON.parse(localStorage.getItem('renda100')||'{}');for(const k of['p2s','p3s','p4s','p5s','p6s'])if(Array.isArray(s[k]))me[k]=[0,1].map(i=>okLook(s[k][i])?s[k][i]:null);me.np=[1,2,3,4,5,6].includes(s.np)?s.np:s.two===true?2:1;if(s.wd==1)me.wd=1;if(s.al==1)me.al=1;if(s.vn>=0&&s.vn<VENUES.length)me.vn=s.vn|0;if([1,2,3].includes(s.ev))me.ev=s.ev;me.coop=s.coop===true;for(const n of[2,3,4,5,6]){const a=s.own?.[n];if(a?.length==4&&a.every(v=>v>=1&&v<=n&&v%1==0))me.own[n]=a;const t=s.at?.[n];if(Array.isArray(t))me.at[n]=t.slice(0,n).map(v=>v|0)}if(Array.isArray(s.tm))me.tm=[0,1].map(i=>{const t=s.tm[i];return t&&NATIONS[t.nat]&&[0,1,2,3].includes(t.pos)&&t.m?.length==3&&t.m.every(okLook)?t:null});for(const k of['xq','xw'])if(s[k]&&typeof s[k]=='object')me[k]=s[k];if(SKINS[s.skin])me.skin=s.skin;if(NATIONS[s.nat])me.nat=s.nat;if(HAIRS[s.hair])me.hair=s.hair;if(BEARDS[s.beard])me.beard=s.beard;if(EYEP[s.ep])me.ep=s.ep;if(EYES[s.es])me.es=s.es;if(HCN[s.hc])me.hc=s.hc;if(SGS[s.sg])me.sg=s.sg;if(s.kit>=0&&s.kit<3)me.kit=s.kit|0;me.fm=okFm(s.fm);if(okSt(s.st))me.st=s.st;if(s.ros&&typeof s.ros=='object')for(const k in s.ros)if(Array.isArray(s.ros[k])&&s.ros[k].every(okLook))me.ros[k]=s.ros[k];if(typeof s.cup=='string')me.cup=s.cup;if(s.cm>=145&&s.cm<=205)me.cm=s.cm;if(okBd(s.bd))me.bd=s.bd;if(s.sex==1)me.sex=1;if(s.lane>=0&&s.lane<8)me.lane=s.lane|0;if(s.tod>=0&&s.tod<5)me.tod=s.tod|0;if(s.wx>=0&&s.wx<5)me.wx=s.wx|0;if(typeof s.name=='string')me.name=s.name.slice(0,10);if(HAIRS[s.alt?.hair]&&s.alt.cm>=145&&s.alt.cm<=205)me.alt={hair:s.alt.hair,cm:s.alt.cm,bd:okBd(s.alt.bd)?s.alt.bd:[...BD0]};if(Array.isArray(s.q)&&s.q.length==2)Q=s.q.map(x=>({...x}));else if(s.real>=9.58)Q[0].pb=s.real;me.wrs=WR0.map((w,i)=>min(w,Array.isArray(s.wrs)?+s.wrs[i]||99:Q[i].pb||99));muted=!!s.muted}catch{}
+try{const s=JSON.parse(localStorage.getItem('renda100')||'{}');for(const k of['p2s','p3s','p4s','p5s','p6s'])if(Array.isArray(s[k]))me[k]=[0,1].map(i=>okLook(s[k][i])?s[k][i]:null);me.np=[1,2,3,4,5,6].includes(s.np)?s.np:s.two===true?2:1;if(s.wd==1)me.wd=1;if(s.al==1)me.al=1;if(s.vn>=0&&s.vn<VENUES.length)me.vn=s.vn|0;if([1,2,3].includes(s.ev))me.ev=s.ev;me.coop=s.coop===true;for(const n of[2,3,4,5,6]){const a=s.own?.[n];if(a?.length==4&&a.every(v=>v>=1&&v<=n&&v%1==0))me.own[n]=a;const t=s.at?.[n];if(Array.isArray(t))me.at[n]=t.slice(0,n).map(v=>v|0)}if(Array.isArray(s.tm))me.tm=[0,1].map(i=>{const t=s.tm[i];return t&&NATIONS[t.nat]&&[0,1,2,3].includes(t.pos)&&t.m?.length==3&&t.m.every(okLook)?t:null});for(const k of['xq','xw'])if(s[k]&&typeof s[k]=='object')me[k]=s[k];if(SKINS[s.skin])me.skin=s.skin;if(NATIONS[s.nat])me.nat=s.nat;if(HAIRS[s.hair])me.hair=s.hair;if(BEARDS[s.beard])me.beard=s.beard;if(EYEP[s.ep])me.ep=s.ep;if(EYES[s.es])me.es=s.es;if(HCN[s.hc])me.hc=s.hc;if(SGS[s.sg])me.sg=s.sg;if(s.kit>=0&&s.kit<3)me.kit=s.kit|0;me.fm=okFm(s.fm);if(okSt(s.st))me.st=s.st;if(s.ros&&typeof s.ros=='object')for(const k in s.ros)if(Array.isArray(s.ros[k])&&s.ros[k].every(l=>fit10(l?.st,20))&&s.ros[k].every(okLook))me.ros[k]=s.ros[k];if(s.lo&&typeof s.lo=='object'&&!Array.isArray(s.lo))me.lo=s.lo;if(typeof s.cup=='string')me.cup=s.cup;if(s.cm>=145&&s.cm<=205)me.cm=s.cm;if(okBd(s.bd))me.bd=s.bd;if(s.sex==1)me.sex=1;if(s.lane>=0&&s.lane<8)me.lane=s.lane|0;if(s.tod>=0&&s.tod<5)me.tod=s.tod|0;if(s.wx>=0&&s.wx<5)me.wx=s.wx|0;if(typeof s.name=='string')me.name=s.name.slice(0,10);if(HAIRS[s.alt?.hair]&&s.alt.cm>=145&&s.alt.cm<=205)me.alt={hair:s.alt.hair,cm:s.alt.cm,bd:okBd(s.alt.bd)?s.alt.bd:[...BD0]};if(Array.isArray(s.q)&&s.q.length==2)Q=s.q.map(x=>({...x}));else if(s.real>=9.58)Q[0].pb=s.real;me.wrs=WR0.map((w,i)=>min(w,Array.isArray(s.wrs)?+s.wrs[i]||99:Q[i].pb||99));muted=!!s.muted}catch{}
 for(const t of me.tm)t?.m.forEach((q,i)=>{if(plain(q)&&q.skin==me.skin)vary(q,[self(),...t.m.slice(0,i)],!q.sex)});
 const save=()=>{try{localStorage.setItem('renda100',JSON.stringify({...me,q:Q,muted}))}catch{}};
 
@@ -626,11 +628,26 @@ const phase=(a,x,ai)=>{const y=lx(x);return EV().k*(curved(x)?.985:1)*(DIST==200
 /* 追い風が効くのは最後の直線100mだけ。高地の分はずっと効く */
 const airAt=x=>(x>=DIST-100?wind:0)+altm*ALTW,HX=.88;
 /* ふだんどおりに全力で走ったときの目安タイム(無風) */
-function est(st,l){const a=bodyFx(abil(st),l),V=VTOP*a.top;let x=-.55,v=0,t=.1+.1/(1+a.p)+a.lag;while(x<DIST&&t<90){const z=V*phase(a,x,true),l=floor(x/100);v+=(z-v)*(1-exp(-.01/(z<v?1.5:TAUA*a.tau)));x+=v*.01;if(DIST==400&&l>=0&&floor(x/100)>l)v*=HX;t+=.01}return t-(x-DIST)/v}
+/* 大舞台: オリンピック、世界陸上、ダイヤモンドリーグで速くなる。逆襲: 前に負けた相手と同じレースなら、値が低くても必ず少し速くなる。
+   どちらも最高速度にかける。99で100mが約0.1秒速くなる */
+let plain0=false;const FX=.0115,bigOn=()=>!plain0&&['オリンピック','世界陸上','ダイヤモンドリーグ'].includes(cupName),
+ fxBig=st=>1+FX*(st[9]||0)/99,fxRev=st=>1+FX*(.15+.85*(st[8]||0)/99);
+/* 大会に関係のない、ふだんの力 */
+const est0=(st,l)=>{const o=plain0;plain0=true;try{return est(st,l)}finally{plain0=o}};
+/* 負けた記録。me.lo[種類|負けた人|勝った人]。勝ち返したら消える。操作した選手がからむ組だけ残す */
+const loP=()=>mode[0]+me.sex+(relay()?'R':''),rid=l=>relay()?(l.co?'連合チーム':(l.ck||NATIONS[l.nat]).n+(l.pl>1?l.pl:'')):l.name,loK=(a,b)=>loP()+'|'+rid(a)+'|'+rid(b),
+ // 相手は、逆襲が50以上の選手だけが使う
+ revOf=(l,all)=>l==hero0||l==hero1||l.pl||l.st[8]>=50?all.filter(o=>o!=l&&me.lo[loK(l,o)]):[];
+function settle(order){order.forEach((w,i)=>order.slice(i+1).forEach(q=>{if(!w.me&&!q.me)return;const a=cap1(w),b=cap1(q);if(rid(a)==rid(b))return;delete me.lo[loK(a,b)];delete me.lo[loK(b,a)];me.lo[loK(b,a)]=1}));
+ const k=Object.keys(me.lo);for(const x of k.slice(0,max(0,k.length-900)))delete me.lo[x]}
+const loClear=c=>{for(const k in me.lo)if(k.startsWith(c+me.sex))delete me.lo[k];save()};
+function est(st,l,rev=false,big=bigOn()){const a=bodyFx(abil(st),l),V=(rev?fxRev(st):1)*(big?fxBig(st):1)*VTOP*a.top;let x=-.55,v=0,t=.1+.1/(1+a.p)+a.lag;while(x<DIST&&t<90){const z=V*phase(a,x,true),l=floor(x/100);v+=(z-v)*(1-exp(-.01/(z<v?1.5:TAUA*a.tau)));x+=v*.01;if(DIST==400&&l>=0&&floor(x/100)>l)v*=HX;t+=.01}return t-(x-DIST)/v}
 /* リレーはチーム4人の平均で見る */
-const estL=l=>relay()&&l.tm?teamOf(l).reduce((a,q)=>a+est(q.st,q),0)/4:est(l.st,l);
+const estL=(l,rev,big)=>relay()&&l.tm?teamOf(l).reduce((a,q)=>a+est(q.st,q,rev,big),0)/4:est(l.st,l,rev,big);
+/* このレースで2つの能力が何秒きいたか */
+const fxText=r=>{const l=cap1(r),v=!!r.rev?.length,b=bigOn(),d=(n,x)=>`${n}で${max(.01,x).toFixed(2)}秒速くなった`;return[...(v?[d('逆襲',estL(l,false,b)-estL(l,true,b))]:[]),...(b&&estL(l,v,false)-estL(l,v,true)>=.005?[d('大舞台',estL(l,v,false)-estL(l,v,true))]:[])]};
 /* 目安タイムがtになる能力を作る。先行・平均・追いこみの色をつけ、全体の高さを探す */
-function autoStats(t){const q=floor(random()*3)-1,d=STATS.map((_,i)=>(random()-.5)*30+q*(i<3?-11:i==4||i==5?11:0)),at=m=>d.map(v=>Math.round(clamp(m+v,1,99)));let a=-40,b=140;for(let i=0;i<12;i++){const m=(a+b)/2;est(at(m))>t?a=m:b=m}return at((a+b)/2)}
+function autoStats(t){const X=[5+floor(random()*66),5+floor(random()*66)],q=floor(random()*3)-1,d=STATS.map((_,i)=>(random()-.5)*30+q*(i<3?-11:i==4||i==5?11:0)),at=m=>d.map((v,i)=>i>7?X[i-8]:Math.round(clamp(m+v,1,99)));let a=-40,b=140;for(let i=0;i<12;i++){const m=(a+b)/2;est(at(m))>t?a=m:b=m}return at((a+b)/2)}
 /* dt=時計の秒 → 選手の進み */
 function advance(o,dt,target,w){const ds=dt/(1-windGain*w*o.v/100);o.v+=(target-o.v)*(1-exp(-ds/(target<o.v?o.dec||1.5:TAUA*o.ab.tau)));const nx=o.x+o.v*ds;
  if(o.x<DIST&&nx>=DIST)o.fin=true,o.frac=(DIST-o.x)/(nx-o.x);if(o.team&&o.leg<3&&nx>=(o.leg+1)*100)handoff(o);o.x=nx}
@@ -829,7 +846,7 @@ function draft(anew){const shuffle=a=>a.sort(()=>random()-.5),G=grp(),in1=G.incl
  for(const l of by)if(l.lane<0){const f=l.pl?[...free].sort((a,b)=>abs(a-me.lane)-abs(b-me.lane)):free;l.lane=f.find(i=>!used.has(i));used.add(l.lane)}
  lineup.sort((a,b)=>a.lane-b.lane);saveRos()}
 /* その日の出来を決めてスタートラインに並べる */
-function ready(r,m=1){const a=r.ab=bodyFx(abil(r.look.st,m),r.look),n=clamp((random()+random()+random()+random()-2)*1.73,-2,2);a.top*=1+n*a.sd;r.react=.1+Math.round(random()**a.p*100)/1000;r.tripX=random()<a.trip?8+random()*55:1e9;return r}
+function ready(r,m=1){const a=r.ab=bodyFx(abil(r.look.st,m),r.look),n=clamp((random()+random()+random()+random()-2)*1.73,-2,2);a.n=n;a.top*=(1+n*a.sd)*(bigOn()?fxBig(r.look.st):1);r.react=.1+Math.round(random()**a.p*100)/1000;r.tripX=random()<a.trip?8+random()*55:1e9;return r}
 /* 2人から6人のプレイは「すぐ走る」だけ。予選は別々の組(4人からは3組に分かれる)、準決勝の組み合わせは毎回くじ引き、決勝で全員がそろう */
 const multi=()=>me.np>1&&mode=='quick'&&!coop(),PC=['#ffd338','#5fdcff','#ff9ad0','#8fe66e','#ff9f4f','#c9a6ff'];
 let grps=[[1]],gi=0,nextG=null,pool=[],carries=[],gt=[];      // 組分け, いまの組, 次のラウンドの組, 勝ち残った相手, 組ごとの持ち越し, 組ごとの記録
@@ -851,7 +868,7 @@ function coTeam(l){let k=0;return me.own[me.np].map((n,i)=>{const first=i==selfA
 const teamOf=l=>{if(l.co)return coTeam(l);const a=[...l.tm];a.splice(l.pos??3,0,l);return a.map(q=>q==l?q:Object.assign(q,{nat:l.nat,kit:l.kit,ck:l.ck}))};
 function mates3(l){const used=[l.sn,l.name],T=[l];return[0,1,2].map(()=>{let q;do q=mateAge(story()?{...look(l.skin,l.nat,floor(random()*FORMS_N)),...(l.ck?homeName(new Set(used)):{})}:look(l.skin,l.nat),l);while(used.includes(q.name)||used.includes(q.sn)&&used.length<3);if(used.includes(q.sn))q.sn=q.name;used.push(q.sn,q.name);T.push(vary(q,T));q.kit=l.kit;q.st=l.st.map((v,i)=>clamp(i==3?v+(random()-.5)*4:Math.round(v+(random()-.5)*12),1,i==3?cap(3):max(99,v)));return q})}
 /* 仲間がいなければ作る。国を変えたら名前も新しくする */
-function needTm(l){if(!l.tm||l.tn!=l.nat){const o=l.tm;l.tm=mates3(l);if(o)l.tm.forEach((q,i)=>q.st=o[i].st);l.tn=l.nat;l.pos??=3}return l}
+function needTm(l){l.tm?.forEach(q=>fit10(q.st));if(!l.tm||l.tn!=l.nat){const o=l.tm;l.tm=mates3(l);if(o)l.tm.forEach((q,i)=>q.st=o[i].st);l.tn=l.nat;l.pos??=3}return l}
 const cap1=r=>r.cap||r.look,nmOf=r=>r.team?r.cap.co?'連合チーム':(r.cap.ck||NATIONS[r.cap.nat]).n+(pls.some(q=>q!=r&&q.me&&r.me&&q.cap.nat==r.cap.nat)?r.me+'P':''):r.look.sn;
 function entrant(l,m,k=1){const r=newRunner(l,l==hero1?me.lane:l.lane,m);if(!relay())return ready(r,k);if(!m)l.tm=null;needTm(l);r.cap=l;r.team=teamOf(l);r.leg=0;r.bq=[];r.abs=[3,2,1,0].map(i=>{r.look=r.team[i];return ready(r,k).ab}).reverse();return r}
 /* バトンパス: 渡す点までの距離dで判定。よいほどスピードが落ちない。何もしなくても普通に渡る */
@@ -866,7 +883,8 @@ function others(r){if(!r.team)return[];const o=[],base={...r,z:0,fin:false,tripT
  if(r.leg>0){const X=r.leg*100,p=r.x-X;if(p<60){const t=min(p/9.5,2.6),x=X+9*t-1.73*t*t,v=max(0,9-3.46*t);o.push({...base,look:r.team[r.leg-1],x,v,ph:r.gph+(x-X)/3,z:ss(t/.9),gx:99,wait:1-ss((v-.3)/1.4),back:0,gone:1})}}
  return o}
 let hero1=null;
-function field(){dqs=[];foul=null;fouled=false;hero1=grp().includes(1)?mine():null;runners=lineup.map(l=>entrant(l,l.pl||0));if(hero1)runners.push(entrant(hero1,1,mode=='career'?condition():1));runners.sort((a,b)=>a.i-b.i);pls=runners.filter(r=>r.me).sort((a,b)=>a.me-b.me);hero=pls[0];mates=pls.slice(1);ctl=[0,1,2,3,4,5].map(()=>({v:-1,k:0}))}
+function field(){dqs=[];foul=null;fouled=false;hero1=grp().includes(1)?mine():null;runners=lineup.map(l=>entrant(l,l.pl||0));if(hero1)runners.push(entrant(hero1,1,mode=='career'?condition():1));const C1=runners.map(cap1);for(const r of runners){r.rev=revOf(cap1(r),C1);if(r.rev.length)(r.abs||[r.ab]).forEach((a,i)=>{const n=1+a.n*a.sd;if(n<1)a.top/=n;a.top*=fxRev((r.team?r.team[i]:r.look).st)})}
+ runners.sort((a,b)=>a.i-b.i);pls=runners.filter(r=>r.me).sort((a,b)=>a.me-b.me);hero=pls[0];mates=pls.slice(1);ctl=[0,1,2,3,4,5].map(()=>({v:-1,k:0}))}
 /* 出場選手の画面: 8人の能力を1人ずつ決める */
 let ei=0,sec='';
 const badge=n=>`--c:${n.a};--f:${[1,3,5].reduce((a,i,k)=>a+parseInt(n.a.substr(i,2),16)*[.3,.59,.11][k],0)>165?'#2a1210':'#fff'}`;
@@ -902,7 +920,7 @@ const chLook=c=>({...c,form:0,seed:1,bd:[...c.bd],st:[...c.st]});
 function chApply(c){const o={};for(const k of CKS)o[k]=c[k]||0;o.fm=okFm(c.fm);o.bd=[...c.bd];o.st=[...c.st];
  if(cT){if(cMate){delete o.nat;delete o.kit}Object.assign(cT,o,{name:c.name,sn:c.sn,v:1,ch:1});if(c.nm)cT.nm=true;else delete cT.nm;records(cT);saveRos();save()}
  else{if(c.sex!=me.sex)$('sex'+c.sex).click();Object.assign(me,o,{name:c.nm?c.name:''});save();if(hero0)hero0=mine()}}
-const chTime=c=>{const x=me.sex,e=me.ev,d=DIST;me.sex=c.sex;me.ev=0;DIST=100;try{return c.t??=est(c.st,c)}finally{me.sex=x;me.ev=e;DIST=d}};
+const chTime=c=>{const x=me.sex,e=me.ev,d=DIST;me.sex=c.sex;me.ev=0;DIST=100;try{return c.t??=est0(c.st,c)}finally{me.sex=x;me.ev=e;DIST=d}};
 function openChars(t,mate,from){chLoad();cT=t;cMate=!!mate;cFrom=from;cTtl=!$('ttl').hidden;cSel=null;$('cq').value='';$('cmsg').textContent='';show('chars');charsUI();$('clist').scrollTop=0}
 function closeChars(){if(cFrom=='entry'){show('entry');entryUI()}else{show(...(cTtl?['menu','ttl']:['menu']));mark()}}
 function drawCh(cv,c){cv.width=168;cv.height=184;const x=cv.getContext('2d'),l=chLook(c),r={look:l,i:3,v:11,x:50,ph:.12,z:0,start:9,tripT:0};x.scale(2,2);setBody(l);const q=gaitOf(r),k=FLIP;FLIP=1;drawRunner(x,40,87,42*Math.min(1,185/c.cm),q.P,q.h,l,1,[.3,0]);FLIP=k}
@@ -916,7 +934,7 @@ function chSave(over){const c=chSnap(),old=CH.find(x=>x.id==cSel);if(over&&!old)
  cUndo=over?()=>chWrite(a=>a.map(x=>x.id==old.id?old:x)):()=>chWrite(a=>a.filter(x=>x.id!=c.id));cSel=c.id;if(!over){$('cq').value='';if($('cord').value!='0')$('cord').value='0'}charsUI();if(!over)$('clist').scrollTop=0;$('cmsg').textContent=over?`「${old.name}」に「${c.name}」を上書きした。`:`「${c.name}」を保存した。`}
 function chDel(){const c=CH.find(x=>x.id==cSel);if(!c||!chWrite(a=>a.filter(x=>x.id!=c.id)))return;cUndo=()=>chWrite(a=>[...a,c]);cSel=null;const y=$('clist').scrollTop;charsUI();$('clist').scrollTop=y;$('cmsg').textContent=`「${c.name}」を削除した。「もどす」で元にもどせる。`}
 function chUse(){const c=CH.find(x=>x.id==cSel);if(!c)return;const o=chSnap(),t=cT,m=cMate;cUndo=()=>{const a=cT,b=cMate;cT=t;cMate=m;chApply(o);cT=a;cMate=b;return true};chApply(c);closeChars()}
-function rowText(i){const l=pickAt(i);return`目安${estL(l).toFixed(2)} ${NATIONS[l.nat].k}`}
+function rowText(i){const l=pickAt(i),v=revOf(l,[0,1,2,3,4,5,6,7].map(pickAt)).length>0;return`${v?'逆襲!':'目安'}${estL(l,v).toFixed(2)} ${NATIONS[l.nat].k}`}
 function entryUI(){$('et').textContent=multi()?`${rn()} ${grp().length==me.np?'全員':pj(grp())} ${SEX[me.sex]}${EV().n}`:`${SEX[me.sex]}${EV().n} ${rn()}`;{const f=!(round>0||gi>0);$('two').hidden=!f;$('coop').hidden=!(f&&relay()&&me.np>1);$('eh2').hidden=!$('coop').hidden;[...$('coop').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==+me.coop))}[...$('two').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==me.np-1));
  $('el').innerHTML=[0,1,2,3,4,5,6,7].map(i=>{const l=pickAt(i),p=l==hero0?1:l.pl||0;return`<button data-i="${i}" id="e${i}" aria-pressed="${i==ei}"><i style="${badge(kitOf(l))}">${i+1}</i><span>${p?`<b class="p${p}">${multi()?p+'P':coop()?'連合':'自分'}</b>`:''}${esc(l.co?cw().map(n=>n+'P').join('・'):relay()?NATIONS[l.nat].n:l.sn)}<small>${rowText(i)}</small></span></button>`}).join('');
  const L=pickAt(ei),tmOn=relay()&&(L==hero0||L.pl);$('team').hidden=!tmOn;if(tmOn){if(li<0||lw!=L)li=L.co?0:L.pos,lw=L;$('team').className=L.co?'co':'';$('team').innerHTML=teamOf(L).map((q,i)=>`<button data-i="${i}" id="lg${i}" aria-pressed="${i==li}">${i+1}走${L.co?` <b class="p${me.own[me.np][i]}">${me.own[me.np][i]}P</b>`:''}<small>${esc(q.sn)}</small></button>`).join('');$('lup').disabled=li<1;$('ldn').disabled=li>2;$('lmv').hidden=!L.co}$('tord').hidden=!tmOn;
@@ -930,7 +948,7 @@ function toMenu(){menuV=9;mode='quick';hush();useCup(CUPS[me.cup]);yearUp=0;stat
 /* ---- 育成 ---- 1年=24週。大会の週は、出るか練習するかを選ぶ。能力は0〜100で走りの計算にそのまま効く */
 const MOODS=['絶不調','不調','普通','好調','絶好調'];
 const TRAIN=[{n:'スタート練習',h:'スタート',s:1,b:0,d:'反応も上がる'},{n:'坂ダッシュ',h:'坂ダッシュ',s:2,b:1,d:'加速'},{n:'全力スプリント',h:'全力走',s:3,b:2,d:'最高速度'},{n:'テンポ走',h:'テンポ走',s:4,b:3,d:'速度維持'},{n:'走り込み',h:'走り込み',s:5,b:4,d:'スタミナ'},{n:'メンタル練習',h:'メンタル',s:6,b:7,d:'安定・勝負'},{n:'休む',h:'休む',d:'疲労を回復'},{n:'気分転換',h:'気分転換',d:'調子アップ'}];
-const fresh=()=>({y:1,w:1,st:Array(8).fill(35),tired:0,mood:2,fans:100,best:null,sb:null,name:'',gold:0,ok:false,res:{},v:4,log:'まずは市民記録会へ。国内で勝ち、標準記録を破って世界をめざそう。',last:0});
+const fresh=()=>({y:1,w:1,st:Array(10).fill(35),tired:0,mood:2,fans:100,best:null,sb:null,name:'',gold:0,ok:false,res:{},v:4,log:'まずは市民記録会へ。国内で勝ち、標準記録を破って世界をめざそう。',last:0});
 const PLAN={4:'city',7:'pref',10:'student',13:'night',16:'nation',19:'cont',21:'dl',24:'world'},WEEKS=24;
 const planAt=w=>{const k=PLAN[w];return k=='world'&&C.y%4==0?'oly':k};
 /* 出場資格: 標準記録か、国内選手権3位以内(ダイヤモンドリーグは記録だけ) */
@@ -939,7 +957,7 @@ const meetAt=w=>{const k=planAt(w);return k&&(can(k)?k:'trial')};
 let C=fresh(),menuV=9;
 /* 男子と女子は別々に育てる */
 const CKEY=()=>'dash100career'+(me.sex?'F':'');
-function loadC(){C=fresh();try{const c=JSON.parse(localStorage.getItem(CKEY())||'null');if(c&&(c.st?.length==4||c.st?.length==8)&&c.st.every(v=>v>=0&&v<=140)&&c.w>=1&&c.w<=24){C={...fresh(),...c};C.name=typeof c.name=='string'?c.name.slice(0,10):'';if(!(c.v>=3)){if(c.v!=2||C.best<9.58)C.best=null;C.v=3}if(C.st.length==4){const[a,b,c,d]=C.st,m=(a+b+c+d)/4;C.st=[a,a,b,c,(c+d)/2,d,m,m].map(v=>35+(v-22)*.8)}C.st=C.st.map((v,i)=>clamp(i==3?v:Math.round(v),1,cap(i)));C.v=4;}}catch{}}
+function loadC(){C=fresh();try{const c=JSON.parse(localStorage.getItem(CKEY())||'null');if(c&&[4,8,10].includes(c.st?.length)&&c.st.every(v=>v>=0&&v<=140)&&c.w>=1&&c.w<=24){C={...fresh(),...c};C.name=typeof c.name=='string'?c.name.slice(0,10):'';if(!(c.v>=3)){if(c.v!=2||C.best<9.58)C.best=null;C.v=3}if(C.st.length==4){const[a,b,c,d]=C.st,m=(a+b+c+d)/4;C.st=[a,a,b,c,(c+d)/2,d,m,m].map(v=>35+(v-22)*.8)}fit10(C.st,40);C.st=C.st.map((v,i)=>clamp(i==3?v:Math.round(v),1,cap(i)));C.v=4;}}catch{}}
 loadC();
 const keep=()=>{try{localStorage.setItem(CKEY(),JSON.stringify(C))}catch{}};
 /* 調子と疲労で速さが少し変わる */
@@ -952,7 +970,7 @@ function train(k){const t=TRAIN[k];let msg='';hero.v=5;
   if(luck<risk){C.mood=max(0,C.mood-1);C.tired=min(100,C.tired+6);msg=`${t.n}は失敗。疲れがたまって動けなかった。`;menuV=5}
   else{const great=random()<.24+C.mood*.04,v=C.st[t.s],g=Math.round((5+random()*3)*(great?1.6:1)*(1+(C.mood-2)*.1)*(t.s!=3&&v>=99?.3:v>75?.65:1));
    const g2=Math.round(g*.6);C.st[t.s]=min(cap(t.s),v+g);C.st[t.b]=min(cap(t.b),C.st[t.b]+g2);C.tired=min(100,C.tired+19);msg=`${t.n}${great?'が大成功!':'をした。'}${STATS[t.s]} ${gain(t.s,g)}、${STATS[t.b]} ${gain(t.b,g2)}`;if(great)boom()}}
- if(random()<.2){const e=pick([()=>{C.tired=max(0,C.tired-15);return'ファンの差し入れで疲労が回復。'},()=>{const i=floor(random()*8);C.st[i]=min(cap(i),C.st[i]+4);return`新しいスパイクが届いた。${STATS[i]} ${gain(i,4)}`},()=>{C.mood=min(4,C.mood+1);return'取材を受けて気分がいい。調子アップ。'},()=>{C.mood=max(0,C.mood-1);return'雨続きで気分が重い。調子ダウン。'},()=>{C.fans+=300;return'練習の動画が話題に。ファン +300人'}]);msg+=' '+e()}
+ if(random()<.2){const e=pick([()=>{C.tired=max(0,C.tired-15);return'ファンの差し入れで疲労が回復。'},()=>{const i=floor(random()*10);C.st[i]=min(cap(i),C.st[i]+4);return`新しいスパイクが届いた。${STATS[i]} ${gain(i,4)}`},()=>{C.mood=min(4,C.mood+1);return'取材を受けて気分がいい。調子アップ。'},()=>{C.mood=max(0,C.mood-1);return'雨続きで気分が重い。調子ダウン。'},()=>{C.fans+=300;return'練習の動画が話題に。ファン +300人'}]);msg+=' '+e()}
  C.log=msg;nextWeek();keep();campUI()}
 function campUI(){$('clane').textContent=`自分は${me.lane+1}レーン`;$('cnm').value=C.name;$('cnm').placeholder=me.name||nameOf(me.nat,me.sex,0,0).name;const k=meetAt(C.w),c=k&&CUPS[k],nx=Object.keys(PLAN).map(Number).find(w=>w>=C.w);
  $('cw').textContent=`${SEX[me.sex]} ${C.y}年目 ${C.w}週(${17+C.y}歳)`;$('cn').textContent=c?`今週は${c.n}!`:`${CUPS[planAt(nx)].n}まで${nx-C.w}週`;
@@ -971,6 +989,7 @@ function endMeet(){const r=C.last,final=round==ROUNDS.length-1,add=Math.round(cu
  C.log=`${cup.n}は${final?`決勝${r}位`:ROUNDS[round].n+'敗退'}。ファン +${add.toLocaleString()}人、全能力 +${up}。`;
  if(cup==CUPS.nation&&final&&r<4){C.ok=true;C.log+='国の代表に選ばれた!'}
  if((k=='world'||k=='oly')&&final&&r==1&&cup!=CUPS.trial){C.gold++;C.log+=`${C.y}年目で世界一!`}
+ {const u=(i,v)=>{const o=C.st[i];C.st[i]=min(LIM,o+v);if(C.st[i]>o)C.log+=`${STATS[i]} +${C.st[i]-o}。`};if(!final||r>1){C.log+='くやしさをばねに';u(8,3)}if(bigOn())u(9,4)}
  nextWeek();keep();toCamp()}
 /* ---- ランキング ---- 走った全員の記録を名前で残す。同じ名前は同じ人。
    RB['種目-性別'] = [名前, タイム, 風(不明はnull), 大会, 日づけ, 操作した選手か, 国や学校, 参考の理由, 年齢, リレーの4人] */
@@ -1060,14 +1079,14 @@ const keepS=()=>{try{localStorage.setItem(SKEY(),JSON.stringify(S))}catch{}};
 const story=()=>mode=='story'&&!!S,EE=()=>story()&&SE||me;
 const withEv=(e,f)=>{const o=SR;SR={...(o||{}),ev:e};setDist();try{return f()}finally{SR=o;setDist()}},toEv=(e,t)=>EVS[e].c?EVS[e].c[me.sex][0]+(t-WR0[me.sex])*EVS[e].c[me.sex][1]:t;
 /* 目安タイムがtになる能力。年齢で技術の高さを決め、最後に最高速度を合わせる */
-function ageStats(t,a,el=0,sp=11){const L=lvA(a)-el,q=floor(random()*3)-1,st=STATS.map((_,i)=>Math.round(clamp(L+(random()-.5)*2*sp+q*(i<3?-6:i==4||i==5?6:0),4,97)));return fitTop(st,t)}
-function fitTop(st,t){let a=-420,b=cap(3);for(let i=0;i<18;i++){st[3]=(a+b)/2;est(st)>t?a=st[3]:b=st[3]}return st}
-function freshS(){const s={v:1,age:12,m:0,plan:[],st:[34,30,32,0,30,42,40,38],cm:Math.round(me.cm*gh(12)),foc:3,grow:1,heat:0,intro:0,sch:floor(random()*16),q:{},wr:{},hist:[],log:'小学6年生の春。まずは50mを計ってみよう。',riv:[],end:0,sel:0};
+function ageStats(t,a,el=0,sp=11){const L=lvA(a)-el,q=floor(random()*3)-1,st=STATS.map((_,i)=>Math.round(clamp(L+(random()-.5)*2*sp+q*(i<3?-6:i==4||i==5?6:0),4,97)));if(sp>4)for(const i of[8,9])st[i]=5+floor(random()*min(66,L*1.2));return fitTop(st,t,sp>4?est:est0)}
+function fitTop(st,t,e=est){let a=-420,b=cap(3);for(let i=0;i<18;i++){st[3]=(a+b)/2;e(st)>t?a=st[3]:b=st[3]}return st}
+function freshS(){const s={v:1,age:12,m:0,plan:[],st:[34,30,32,0,30,42,40,38,30,30],cm:Math.round(me.cm*gh(12)),foc:3,grow:1,heat:0,intro:0,sch:floor(random()*16),q:{},wr:{},hist:[],log:'小学6年生の春。まずは50mを計ってみよう。',riv:[],end:0,sel:0};
  const used=new Set([me.name]);
  const G=[self()];s.riv=[0,1,2,3,4,5].map(i=>{const f=i>2,nat=f?[2,1,3,13,16,11,12,18].filter(n=>n!=me.nat)[(i-3)*2+floor(random()*2)]:me.nat,l=vary(look(0,nat,floor(random()*FORMS_N)),G);G.push(l);return{...l,...(f?{}:homeName(used)),peak:(me.sex?1.105:1)*(f?[9.84,9.9,9.97][i-3]:[10.02,10.12,10.24][i]),late:[0,-.018,.012,0,-.01,.014][i],n:(s.sch+3+i*4)%16,f,cmA:l.cm}});
  return s}
-function loadS(){S=null;try{const s=JSON.parse(localStorage.getItem(SKEY())||'null');if(s&&s.v==1&&s.age>=12&&s.age<=40&&s.st?.length==8&&s.st.every(Number.isFinite)&&s.riv?.length==6&&s.riv.every(l=>NATIONS[l.nat]&&SKINS[l.skin])&&Array.isArray(s.hist)&&Array.isArray(s.plan)){S=s;s.riv.forEach((l,i)=>{if(!l.v)vary(l,[self(),...s.riv.slice(0,i)])})}}catch{}
- if(!S){S=freshS();mode='story';withEv(4,()=>fitTop(S.st,me.sex?7.62:7.26));autoPlan();keepS()}}
+function loadS(){S=null;try{const s=JSON.parse(localStorage.getItem(SKEY())||'null');if(s&&s.v==1&&s.age>=12&&s.age<=40&&[8,10].includes(s.st?.length)&&s.st.every(Number.isFinite)&&s.riv?.length==6&&s.riv.every(l=>NATIONS[l.nat]&&SKINS[l.skin])&&Array.isArray(s.hist)&&Array.isArray(s.plan)){S=s;if(s.st.length==8&&s.foc==8)s.foc=10;fit10(s.st,40);s.riv.forEach(l=>fit10(l.st,20));s.riv.forEach((l,i)=>{if(!l.v)vary(l,[self(),...s.riv.slice(0,i)])})}}catch{}
+ if(!S){S=freshS();mode='story';loClear('s');withEv(4,()=>fitTop(S.st,me.sex?7.62:7.26,est0));autoPlan();keepS()}}
 /* おすすめの予定。大きな大会がある年はそれを軸にする */
 const slot0=(k,i,e)=>{const M=MK(k);return{k,ev:e??M.ev[0],vn:0,tod:0,wx:4,wd:0,al:0,auto:0,pos:3}};
 function autoPlan(){const a=S.age,P=S.plan=S.plan.slice(0,S.m);for(let i=S.m;i<12;i++)P[i]=null;
@@ -1110,7 +1129,7 @@ function sGo(){const n=nextM();if(n==null){practice(S.m,12);S.m=12;return newSea
 let sBack='';
 function sQuit(){const b=JSON.parse(sBack);S.q=b.q;S.wr=b.wr;S.log=`${SR.M.n}を途中でやめた。この大会から続けられる。`;past=[];rivals=[];rBuf=[];keepS();toStory()}
 /* 大会のない月は練習。重点の能力が少しずつ伸びる */
-function practice(a,b){const n=b-a;if(n<1)return'';const y=S.age<24?1:S.age<30?.7:.35,f=S.foc;S.st=S.st.map((v,i)=>{const g=(f==8?.3:i==f?1:0)*n*y;return i==3?v>=cap(3)?v:min(cap(3),fromKmh(kmh(v)+g*.022)):v>=LIM?v:min(LIM,Math.round((v+g*(v>=99?.4:.9))*10)/10)});return`${n}か月練習した。`}
+function practice(a,b){const n=b-a;if(n<1)return'';const y=S.age<24?1:S.age<30?.7:.35,f=S.foc;S.st=S.st.map((v,i)=>{const g=(f==10?.3:i==f?1:0)*n*y;return i==3?v>=cap(3)?v:min(cap(3),fromKmh(kmh(v)+g*.022)):v>=LIM?v:min(LIM,Math.round((v+g*(v>=99?.4:.9))*10)/10)});return`${n}か月練習した。`}
 function sDone(r,t,dnf){rFlush();const M=SR.M,p=SR.p,last=round==ROUNDS.length-1,rd=ROUNDS[round].n,o=SE.wd||SE.al||sVenue()?.alt?1:0,first=!S.hist.some(h=>h[3]==p.ev&&h[7]);p.res={r,t,rd,last,o};
  const pb=getQ().pb==t&&!o;S.hist.push([S.age,SR.i,M.k,p.ev,r,t,last?1:0,1,o,pb?1:0]);
  S.log=dnf?`${M.n}は途中で棄権した。`:`${M.n} ${EVS[p.ev].n}は${last?'':rd+'で'}${r}位、${t.toFixed(2)}${o?'(非公認)':''}。${M.vs?r==1?'学年でいちばん速い!':'':last&&r<4?['金メダル!','銀メダル!','銅メダル!'][r-1]:!last?'次こそ勝ち上がろう。':''}${pb?first?'初めての記録。':'自己ベスト更新!':''}`;
@@ -1118,7 +1137,7 @@ function sDone(r,t,dnf){rFlush();const M=SR.M,p=SR.p,last=round==ROUNDS.length-1
 /* 年度が終わったら1つ年をとる。体と能力が年齢どおりに変わる(設定で止められる) */
 const EPI={13:'中学に入学。陸上部に入った。',14:'背がぐっと伸びてきた。',15:'中学最後の年。全国中学大会をめざそう。',16:'高校に入学。相手の体つきも大きくなった。',18:'高校最後の夏が待っている。',19:'大学の陸上部へ。国内選手権でも戦える年になってきた。',20:'20歳のシーズン。世界も視野に入る。',23:'社会人チームに入った。ここからが全盛期。',30:'30歳。経験で勝負する年になってきた。',35:'35歳。マスターズの大会にも出られるようになった。',40:'40歳。これが最後のシーズンになる。'};
 function newSeason(){if(S.age>=40){S.end=1;S.log='28年と少しの競技生活が終わった。おつかれさま!';sTab=2;keepS();toStory();return boom()}
- const a=S.age,b=a+1;S.age=b;S.m=0;S.plan=[];if(S.grow){const d=lvA(b)-lvA(a),t=withEv(0,()=>est(S.st))*gf(a)/gf(b);S.st=S.st.map((v,i)=>i==3?v:clamp(Math.round((v+d*(d<0&&i==7?.3:1)*(v>90&&d>0?.3:1))*10)/10,1,d>0?max(v,99):LIM));withEv(0,()=>fitTop(S.st,t));S.cm=Math.round(S.cm*gh(b)/gh(a))}
+ const a=S.age,b=a+1;S.age=b;S.m=0;S.plan=[];if(S.grow){const d=lvA(b)-lvA(a),t=withEv(0,()=>est0(S.st))*gf(a)/gf(b);S.st=S.st.map((v,i)=>i==3?v:clamp(Math.round((v+d*(d<0&&i>6?.3:1)*(v>90&&d>0?.3:1))*10)/10,1,d>0?max(v,99):LIM));withEv(0,()=>fitTop(S.st,t,est0));S.cm=Math.round(S.cm*gh(b)/gh(a))}
  const c=S.riv[floor(random()*3)],t=c.peak/gf(clamp(b+Math.round(c.late*100),12,40))+.05+random()*.12;
  S.log=(EPI[b]||`${b}歳のシーズンが始まった。`)+` 同い年の${c.sn}は100m${t.toFixed(2)}で走っている。`;autoPlan();keepS();toStory()}
 /* 画面 */
@@ -1131,10 +1150,10 @@ function storyUI(){const a=S.age,Z=S.end,i=S.sel,p=S.plan[i],fut=i>=S.m&&!Z;
  if(fut){const A=openAt(i),M=p&&MK(p.k);$('d-k').innerHTML=opt([['','練習する(大会に出ない)'],...A.map(m=>[m.k,m.n+(m.i?'(国際大会)':'')])],p?p.k:'');$('sdet').classList.toggle('no',!p);
   if(p){$('d-ev').innerHTML=opt(M.ev.map(e=>[e,EVS[e].n]),p.ev);$('d-vn').innerHTML=opt([[0,'会場は大会どおり'],[99,'学校の校庭'],...VENUES.slice(1).map((v,k)=>[k+1,v.n])],p.vn);$('d-tod').innerHTML=opt(['時間は大会どおり','朝','昼','夕方','夜'].map((n,k)=>[k,n]),p.tod);$('d-wx').innerHTML=opt([[4,'天気はランダム'],[0,'晴れ'],[1,'曇り'],[2,'雨'],[3,'雪']],p.wx);
    $('d-wd').innerHTML=opt([[0,'ふつうの風と平地'],[1,'爆風(非公認)'],[2,'高地(非公認)'],[3,'爆風と高地(非公認)']],p.wd+p.al*2);$('d-au').innerHTML=opt([[0,'自分で走る'],[1,'結果だけ見る']],p.auto);$('d-pos').hidden=p.ev!=3;$('d-pos').innerHTML=opt([0,1,2,3].map(k=>[k,`自分は${k+1}走`]),p.pos)}
-  $('dinfo').textContent=p?`${ROUNDS.map(r=>r.n).join('→')} 優勝のめやす ${ROUNDS.at(-1).t[0].toFixed(2)} 自分の力 ${withEv(p.ev,()=>est(S.st,me)).toFixed(2)}`:`大会のない月は${S.foc==8?'全体':STATS[S.foc]}の練習になる(能力の画面で変えられる)`}
+  $('dinfo').textContent=p?`${ROUNDS.map(r=>r.n).join('→')} 優勝のめやす ${ROUNDS.at(-1).t[0].toFixed(2)} 自分の力 ${withEv(p.ev,()=>est(S.st,me)).toFixed(2)}`:`大会のない月は${S.foc==10?'全体':STATS[S.foc]}の練習になる(能力の画面で変えられる)`}
  else if(!Z){const r=p?.res;$('sres').textContent=r?`${mLab(i)} ${MK(p.k).n} ${EVS[p.ev].n} ${r.last?'決勝':r.rd}${r.r}位 ${r.t.toFixed(2)}`:`${mLab(i)}は練習した。`}
  $('slog').textContent=S.log;$('sretire').hidden=Z&&a>=40&&S.m>11;$('sretire').textContent=Z?'引退をやめて現役にもどる':'ここで引退する';{const n=nextM();$('sgo').textContent=Z?'もう一度、小6から':n==null?a>=40?'最後のシーズンを終える':'次のシーズンへ':`${mLab(n)}の${MK(S.plan[n].k).s}へ`}$('sauto').hidden=Z;
- setSliders('st',S.st);$('st-cm').value=S.cm;$('st-cmo').textContent=S.cm+'cm';$('d-foc').innerHTML=opt([...STATS.map((n,k)=>[k,'重点練習: '+n]),[8,'重点練習: 全体']],S.foc);$('d-gr').innerHTML=opt([[1,'年齢で体が変わる'],[0,'能力は自分で変えるまで固定']],S.grow);
+ setSliders('st',S.st);$('st-cm').value=S.cm;$('st-cmo').textContent=S.cm+'cm';$('d-foc').innerHTML=opt([...STATS.map((n,k)=>[k,'重点練習: '+n]),[10,'重点練習: 全体']],S.foc);$('d-gr').innerHTML=opt([[1,'年齢で体が変わる'],[0,'能力は自分で変えるまで固定']],S.grow);
  $('d-ht').innerHTML=opt([[0,'予選と準決勝は計算'],[1,'予選から全部走る']],S.heat);$('d-in').innerHTML=opt([[0,'選手紹介なし'],[1,'選手紹介あり']],S.intro);$('d-ln').innerHTML=opt([0,1,2,3,4,5,6,7].map(k=>[k,`自分は${k+1}レーン`]),me.lane);
  if(sTab==2)recS()}
 function recS(){const H=S.hist,big=H.filter(h=>h[6]&&h[4]<4&&h[2]!='t50'&&h[2]!='rec'),md=n=>big.filter(h=>h[4]==n).length;
@@ -1190,7 +1209,7 @@ function introUI(){st=0;const r=who[wi],l=cap1(r),n=kitOf(l),by=k=>[...runners].
  $('it').textContent=`${cupName} ${SEX[me.sex]}${EV().n} ${rn()}`;$('iwr').textContent='世界記録 '+wr().toFixed(2);
  $('il').textContent=r.i+1;$('il').style.cssText=badge(n);
  $('in').textContent=r.team?nmOf(r):l.name;$('id').textContent=r.team?r.team.map((q,i)=>`${i+1}走 ${q.sn}`).join('、'):`${n.n} / ${l.age?l.age+'歳 / ':''}${l.cm}cm / 得意は${STATS[l.st.indexOf(max(...l.st))]}`;$('ib').innerHTML=barsOf(l.st);$('ip').textContent=tm(l.pb);$('is').textContent=tm(l.sb);
- const c=!l.pb?'これが初めての公式レース':!r.me&&l.last?`${ROUNDS[round-1].n}を${l.last}着で通過`:r.team?top==0?'今季トップの記録を持つ優勝候補':r.me?'息の合ったバトンで世界をねらう':best==0?'自己ベストは8チームの中で一番速い':'チームの力で上位をねらう':top==0?'今季トップの記録を持つ優勝候補':l.pb==l.sb?'今季、自己ベストを出して絶好調':best==0?'自己ベストは8人の中で一番速い':story()&&!SR.M.i?r.me?'自己ベスト更新をねらう':l.riv?'同い年のライバル':['反応の速さが武器','鋭い飛び出しが武器','加速で一気に前へ出る','最高速度が武器','後半も速さが落ちない','スタミナは十分','いつも安定した走り','競り合いに強い'][l.st.indexOf(max(...l.st))]:r.me==1?'世界記録に挑む':l.pb<wr()+(me.sex?.25:.2)?'世界のメダルをねらう実力者':l.st[6]<30?'波があり、当たれば怖い選手':['反応の速さが武器','鋭い飛び出しが武器','加速で一気に前へ出る','最高速度が武器','後半も速さが落ちない','スタミナは十分','いつも安定した走り','競り合いに強い'][l.st.indexOf(max(...l.st))];
+ const c=r.rev?.length?`前に負けた${rid(r.rev[0]).replace(/[0-9]$/,'')}への逆襲をねらう`:!l.pb?'これが初めての公式レース':!r.me&&l.last?`${ROUNDS[round-1].n}を${l.last}着で通過`:r.team?top==0?'今季トップの記録を持つ優勝候補':r.me?'息の合ったバトンで世界をねらう':best==0?'自己ベストは8チームの中で一番速い':'チームの力で上位をねらう':top==0?'今季トップの記録を持つ優勝候補':l.pb==l.sb?'今季、自己ベストを出して絶好調':best==0?'自己ベストは8人の中で一番速い':story()&&!SR.M.i?r.me?'自己ベスト更新をねらう':l.riv?'同い年のライバル':['反応の速さが武器','鋭い飛び出しが武器','加速で一気に前へ出る','最高速度が武器','後半も速さが落ちない','スタミナは十分','いつも安定した走り','競り合いに強い','負けた相手には強い','大舞台に強い'][l.st.indexOf(max(...l.st))]:r.me==1?'世界記録に挑む':l.pb<wr()+(me.sex?.25:.2)?'世界のメダルをねらう実力者':l.st[6]<30?'波があり、当たれば怖い選手':['反応の速さが武器','鋭い飛び出しが武器','加速で一気に前へ出る','最高速度が武器','後半も速さが落ちない','スタミナは十分','いつも安定した走り','競り合いに強い','負けた相手には強い','大舞台に強い'][l.st.indexOf(max(...l.st))];
  $('ic').textContent=c;$('inext').textContent=wi==who.length-1?'スタートへ':'次の選手';
  talk(`${wi?'':cupName+'、'+SEX[me.sex]+EV().v+rn()+'。'}${r.i+1}レーン、${r.team?nmOf(r):n.n+'、'+l.name}。${r.me?c+'。':''}`,1.25)}
 const nextIntro=()=>{if(++wi<who.length)introUI();else toMarks()};
@@ -1288,16 +1307,16 @@ const fmt=t=>(Math.ceil(t*100-1e-6)/100).toFixed(2);
 function finish(){for(const r of runners)if(!r.fin){let t=T;while(!r.fin&&t<150){advance(r,.02,pace(r,VTOP),airAt(r.x));t+=.02}r.time=t-.02*(1-(r.frac||0))}
  const order=[...runners].sort((a,b)=>a.time-b.time),rank=order.indexOf(hero)+1,t=+fmt(hero.time),old=cap1(hero).pb,W0=wr(),tag=new Map;state='result';
  for(const r of runners){const l=cap1(r),x=+fmt(r.time);l.last=order.indexOf(r)+1;l.lt=x;if(off)continue;if(l.pb&&x<l.pb)tag.set(r,'PB');else if(l.sb&&x<l.sb)tag.set(r,'SB');l.pb=min(l.pb||99,x);l.sb=min(l.sb||99,x);if(x<wr())setWr(x)}
- rFlush();rAdd(order.map(r=>rRow(cap1(r),+fmt(r.time),wind,r.me,off?[gale?'爆風':'',altm?'高地':''].filter(Boolean).join('と'):'')));
+ settle(order);rFlush();rAdd(order.map(r=>rRow(cap1(r),+fmt(r.time),wind,r.me,off?[gale?'爆風':'',altm?'高地':''].filter(Boolean).join('と'):'')));
  const ub0=getQ().ub;if(hero.me==1&&off)getQ().ub=min(ub0||99,t);if(hero.me==1&&!off){const q=getQ();if(q.y!=year())q.sb=null,q.y=year();q.pb=min(q.pb||99,t);q.sb=min(q.sb||99,t)}if(mode=='career'){C.best=min(C.best||99,t);C.sb=min(C.sb||99,t);C.last=rank}if(story()){if(!off&&getQ().pb==t&&!(old<=t))getQ().pa=S.age;C.last=rank;keepS()}save();
  $('rt').innerHTML=t.toFixed(2)+(off?'<small>非公認</small>':'');$('rk').textContent=rank+'位';
  {const B=me.sex?[11,11.2,11.65,12]:[10,10.2,10.6,11];$('msg').textContent=off?(t<W0?`世界記録${W0.toFixed(2)}より速い! `:'')+`${gale?'追い風参考':'高地'}の記録なので、PBや世界記録には残らない。`+(hero.me==1?ub0&&ub0<=t?`非公認ベスト ${ub0.toFixed(2)}`:'非公認ベスト更新!':''):(t<W0?`世界新記録! これまでの${W0.toFixed(2)}をこえた!`:t==W0?`世界記録${W0.toFixed(2)}にならんだ!`:evi()&&!outAt?t<W0*1.03?'世界のトップレベル!':t<W0*1.055?'世界大会をねらえるタイム':t<W0*1.12?'全国で戦えるタイム':'この調子で自己ベストをめざそう':outAt?`${floor(outAt/5)*5}m付近でスタミナ切れ。力を少しおさえてみよう`:fsum/max(1,hero.time-tapT0)<.9?'まだ力が余っている。もっと前を指してみよう':t<B[0]?`${B[0]-1}秒台! 世界のトップレベル`:t<B[1]?'世界大会をねらえるタイム':t<B[2]?'全国で戦えるタイム':t<B[3]?`${B[3]-1}秒台!`:`まずは${B[3]-1}秒台をめざそう`)+(old&&t<old?' 自己ベスト更新':old?` 自己ベスト ${old.toFixed(2)}`:'')}
- $('why').innerHTML=[wind?`${wind>0?'追い風':'向かい風'}${abs(wind).toFixed(1)}mで${(abs(wind)*windGain*min(1,DIST/100)).toFixed(3)}秒${wind>0?'速く':'遅く'}なった`:'風なし',...(altm?[`標高${altm}mで${(altm*ALTW*windGain*DIST/100).toFixed(2)}秒速くなった`]:[]),`反応 ${tapT0.toFixed(3)}秒`,...(hero.team?[`バトン ${hero.bq.join('・')}`]:[]),`残りスタミナ ${Math.round(stam*100)}%`,`最高 ${(vmaxHit*3.6).toFixed(1)}km/h`].map(x=>`<span>${x}</span>`).join('');
+ $('why').innerHTML=[wind?`${wind>0?'追い風':'向かい風'}${abs(wind).toFixed(1)}mで${(abs(wind)*windGain*min(1,DIST/100)).toFixed(3)}秒${wind>0?'速く':'遅く'}なった`:'風なし',...(altm?[`標高${altm}mで${(altm*ALTW*windGain*DIST/100).toFixed(2)}秒速くなった`]:[]),`反応 ${tapT0.toFixed(3)}秒`,...(hero.team?[`バトン ${hero.bq.join('・')}`]:[]),`残りスタミナ ${Math.round(stam*100)}%`,`最高 ${(vmaxHit*3.6).toFixed(1)}km/h`,...fxText(hero)].map(x=>`<span>${x}</span>`).join('');
  if(story()){const f=ROUNDS.at(-1).t[0];$('msg').textContent=off?`${gale?'追い風参考':'高地'}の記録なので、自己ベストには残らない。`:t<W0?`世界新記録! これまでの${W0.toFixed(2)}をこえた!`:(old&&t<old?'自己ベスト更新! ':!old?'初めての記録! ':`自己ベストは${old.toFixed(2)}。 `)+(t<=f?`${S.age}歳でこの大会の優勝をねらえるタイム`:outAt?`${floor(outAt/5)*5}m付近でスタミナ切れ。力を少しおさえてみよう`:`この大会の優勝のめやすは${f.toFixed(2)}`)}
  $('list').innerHTML=order.map((r,k)=>{const n=kitOf(cap1(r));return`<li class="${r.me?'me me'+r.me:''}">${k+1}<i style="--c:${n.a};--e:${n.b}"></i><span>${pls.length>3&&r.me?r.me+'P ':''}${esc(nmOf(r))}<small>${n.k} ${r.team?esc(cap1(r).sn):'反応'+r.react.toFixed(3)}</small></span><div><p>${tag.has(r)?`<q>${tag.get(r)}</q>`:''}${k<ROUNDS[round].q?'<em>Q</em>':multi()&&r.me&&ROUNDS[round].q?'<em>q</em>':''}</p>${fmt(r.time)}</div></li>`}).join('')+dqs.map(r=>{const n=kitOf(cap1(r));return`<li class="dq">–<i style="--c:${n.a};--e:${n.b}"></i><span>${esc(nmOf(r))}<small>${n.k} フライング</small></span><div>失格</div></li>`}).join('');
  const rk=r=>order.indexOf(r)+1,best=order.find(r=>r.me);
  if(duo()){const bt=fmt(best.time);$('rt').innerHTML=bt+(off?'<small>非公認</small>':'');$('rk').textContent=`${best.me}P ${rk(best)}位`;$('msg').textContent=(+bt<W0?off?'世界記録より速い! ':'世界新記録! ':'')+(pls.length>3?'':pls.map(r=>`${r.me}P ${nmOf(r)} ${fmt(r.time)}`).join('、'));
-  $('why').innerHTML=[wind?`風 ${$('wv').textContent}`:'風なし',...(altm?[`標高 ${altm}m`]:[]),...pls.map(r=>`${r.me}P ${pls.length>3?'残り':'残りスタミナ '}${Math.round((r==hero?stam:r.stam)*100)}% ${pls.length>3?'':'最高 '}${((r==hero?vmaxHit:r.vmax)*3.6).toFixed(1)}km/h`)].map(x=>`<span>${x}</span>`).join('')}
+  $('why').innerHTML=[wind?`風 ${$('wv').textContent}`:'風なし',...(altm?[`標高 ${altm}m`]:[]),...pls.map(r=>`${r.rev?.length?'逆襲! ':''}${r.me}P ${pls.length>3?'残り':'残りスタミナ '}${Math.round((r==hero?stam:r.stam)*100)}% ${pls.length>3?'':'最高 '}${((r==hero?vmaxHit:r.vmax)*3.6).toFixed(1)}km/h`)].map(x=>`<span>${x}</span>`).join('')}
  const Z=ROUNDS[round],ok=rank<=Z.q;past[round]=t;rivals=order.filter(r=>!r.me).slice(0,3).map(cap1);pool.push(...rivals);saveRos();
  
  $('go').textContent=Z.q?(ok?`${ROUNDS[round+1].n}に進出!`:`${Z.q}位までが${ROUNDS[round+1].n}へ。ここで敗退`):['金メダル!','銀メダル!','銅メダル!'][rank-1]||`決勝${rank}位`;$('go').className=ok||(!Z.q&&rank<4)?'ok':'';if(story()&&SR.M.vs)$('go').textContent=rank==1?'学年でいちばん速い!':`学年${rank}位`;
@@ -1812,7 +1831,7 @@ $('en').onchange=e=>{const v=e.target.value.trim(),l=selM();if(l==hero0){me.name
 $('clane').onclick=()=>{me.lane=(me.lane+1)%8;save();campUI()};
 $('eswap').onclick=()=>{const k=ei;draft(true);ei=k;entryUI()};$('eback').onclick=()=>{toMenu();mark();recUI()};$('ego').onclick=toLine;
 /* ストーリーの操作 */
-sliders('st',(i,v)=>{S.st[i]=v;hero.look.st=S.st;keepS();if(sTab==1)$('slog').textContent=`今の力なら100mは${withEv(0,()=>est(S.st,me)).toFixed(2)}、全国で勝つめやすは${natT(S.age).toFixed(2)}。`});
+sliders('st',(i,v)=>{S.st[i]=v;hero.look.st=S.st;keepS();if(sTab==1)$('slog').textContent=`今の力なら100mは${withEv(0,()=>est0(S.st,me)).toFixed(2)}、全国で勝つめやすは${natT(S.age).toFixed(2)}。`});
 $('tostory').onclick=()=>{audio();toStory()};
 $('stabs').onclick=e=>{const b=e.target.closest('button');if(b){sTab=+b.dataset.i;storyUI()}};
 $('cal').onclick=e=>{const b=e.target.closest('button');if(b&&!S.end)sSel(+b.dataset.i)};
@@ -1830,10 +1849,10 @@ $('es').insertAdjacentHTML('beforeend','<button id="chb2">保存したキャラ<
 const MKEYS=['renda100','dash100recs','dash100chars','dash100career','dash100careerF','dash100story','dash100storyF'];
 const mPipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S('deflate-raw'))).arrayBuffer());
 async function mCode(){save();rLoad();const o={};for(const k of MKEYS){const v=localStorage.getItem(k);if(v)o[k]=JSON.parse(v)}
- let u=new TextEncoder().encode(JSON.stringify(o)),h='DASH0:';try{u=await mPipe(u,CompressionStream);h='DASH1:'}catch{}
+ let u=new TextEncoder().encode(JSON.stringify(o)),h='DASH2:';try{u=await mPipe(u,CompressionStream);h='DASH3:'}catch{}
  let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode(...u.subarray(i,i+8192));return h+btoa(b)}
 /* 読めないコードなら例外。文字列の中のタグに使える記号は落とす */
-async function mParse(t){t=t.replace(/\s+/g,'');const h=t.slice(0,6);if(h!='DASH0:'&&h!='DASH1:')throw 0;let u=Uint8Array.from(atob(t.slice(6)),c=>c.charCodeAt(0));if(h=='DASH1:')u=await mPipe(u,DecompressionStream);
+async function mParse(t){t=t.replace(/\s+/g,'');const h=t.slice(0,6);if(!/^DASH[0-3]:$/.test(h))throw 0;let u=Uint8Array.from(atob(t.slice(6)),c=>c.charCodeAt(0));if(h=='DASH1:'||h=='DASH3:')u=await mPipe(u,DecompressionStream);
  const o=JSON.parse(new TextDecoder().decode(u),(k,v)=>typeof v=='string'?v.replace(/[<>"]/g,''):v);if(!plainO(o)||!MKEYS.some(k=>o[k]))throw 0;return o}
 const plainO=o=>!!o&&typeof o=='object'&&!Array.isArray(o),mMin=(a,b)=>min(a||99,b||99);
 /* PBは速いほう、SBは新しい年のほう(同じ年なら速いほう) */
@@ -1843,7 +1862,7 @@ const mEach=(a,b,f)=>{const o={...(plainO(a)?a:{})};for(const k in plainO(b)?b:{
 const mFar={dash100career:c=>c.y*24+c.w,dash100story:s=>s.age*1e4+s.m*100+(s.hist?.length||0)};
 /* a=この画面の記録, b=読み込む記録 */
 function mMerge(k,a,b){if(!b)return a;if(!a)return b;
- if(k=='renda100')return{...a,...b,q:[0,1].map(i=>mBest(a.q?.[i],b.q?.[i])),xq:mEach(a.xq,b.xq,mBest),xw:mEach(a.xw,b.xw,mMin),wrs:[0,1].map(i=>mMin(a.wrs?.[i],b.wrs?.[i])),ros:{...a.ros,...b.ros}};
+ if(k=='renda100')return{...a,...b,q:[0,1].map(i=>mBest(a.q?.[i],b.q?.[i])),xq:mEach(a.xq,b.xq,mBest),xw:mEach(a.xw,b.xw,mMin),wrs:[0,1].map(i=>mMin(a.wrs?.[i],b.wrs?.[i])),ros:{...a.ros,...b.ros},lo:{...a.lo,...b.lo}};
  if(k=='dash100recs')return mEach(a,b,(x,y)=>{const s=new Set(x.map(r=>JSON.stringify(r)));return[...x,...y.filter(r=>!s.has(JSON.stringify(r)))].sort((p,q)=>p[1]-q[1])});
  if(k=='dash100chars'){const s=new Set(a.map(c=>c.id));return[...a,...b.filter(c=>!s.has(c?.id))].slice(0,CMAX)}
  const f=mFar[k.replace(/F$/,'')];return f(b)>f(a)?b:a}
@@ -1913,7 +1932,7 @@ $('seek').oninput=e=>{const a=rec[0].t,b=rec[rec.length-1].t;rp.play=false;seekT
 $('start').onclick=()=>{audio();newMeet();toEntry()};$('career').onclick=()=>{audio();toCamp()};$('meet').onclick=toMeet;$('chg').onclick=()=>{toMenu();mark();recUI()};
 $('train').innerHTML=TRAIN.map((t,i)=>`<button data-i="${i}" id="tr${i}">${t.h}<small>${t.d}</small></button>`).join('');
 $('train').onclick=e=>{const b=e.target.closest('button');if(b)train(+b.dataset.i)};
-$('reset').onclick=()=>{const b=$('reset');if(b.dataset.ok){C={...fresh(),name:C.name};keep();campUI();delete b.dataset.ok;b.textContent='最初から育てる'}else{b.dataset.ok=1;b.textContent='本当に消す?';setTimeout(()=>{delete b.dataset.ok;b.textContent='最初から育てる'},3000)}};/* 次の組か次のラウンドへ。勝ち残った相手は次の組へ順に分ける */
+$('reset').onclick=()=>{const b=$('reset');if(b.dataset.ok){C={...fresh(),name:C.name};loClear('c');keep();campUI();delete b.dataset.ok;b.textContent='最初から育てる'}else{b.dataset.ok=1;b.textContent='本当に消す?';setTimeout(()=>{delete b.dataset.ok;b.textContent='最初から育てる'},3000)}};/* 次の組か次のラウンドへ。勝ち残った相手は次の組へ順に分ける */
 function onward(){if(gi<grps.length-1)gi++;else if(round<ROUNDS.length-1){round++;gi=0;gt=[];grps=nextG||makeG(round);const p=pool.sort((a,b)=>a.lt-b.lt);pool=[];carries=grps.map(()=>[]);const own=ownNat();p.filter(l=>!own.includes(l.nat)).slice(0,round==ROUNDS.length-1?4:grps.length*3).forEach(l=>{const c=carries.filter(c=>!c.some(q=>q.nat==l.nat)).filter(c=>c.length+grps[carries.indexOf(c)].length<8).sort((a,b)=>a.length-b.length)[0];if(c)c.push(l)})}else newMeet();toEntry()}
 $('again').onclick=()=>{if(nextRound<0)return story()?sDone(C.last,past[round]):endMeet();if(multi())return onward();round=nextRound;if(!round)past=[],rivals=[];if(mode=='career'){draft();toLine()}else if(story()){sDraft();layout();toLine();if(!S.intro)toMarks()}else toEntry()};$('back').onclick=()=>{toMenu();mark();recUI()};
 const mt=()=>{$('mute').setAttribute('aria-pressed',muted);save()};$('mute').onclick=()=>{muted=!muted;if(muted)hush();mt()};
