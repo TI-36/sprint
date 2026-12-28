@@ -629,8 +629,8 @@ const phase=(a,x,ai)=>{const y=lx(x);return EV().k*(curved(x)?.985:1)*(DIST==200
 const airAt=x=>(x>=DIST-100?wind:0)+altm*ALTW,HX=.88;
 /* ふだんどおりに全力で走ったときの目安タイム(無風) */
 /* 大舞台: オリンピック、世界陸上、ダイヤモンドリーグで速くなる。逆襲: 前に負けた相手と同じレースなら、値が低くても必ず少し速くなる。
-   どちらも最高速度にかける。99で100mが約0.05秒速くなる */
-let plain0=false;const FX=.0058,bigOn=()=>!plain0&&['オリンピック','世界陸上','ダイヤモンドリーグ'].includes(cupName),
+   どちらも最高速度にかける。99で100mが約0.025秒速くなる */
+let plain0=false;const FX=.0029,bigOn=()=>!plain0&&['オリンピック','世界陸上','ダイヤモンドリーグ'].includes(cupName),
  fxBig=st=>1+FX*(st[9]||0)/99,fxRev=st=>1+FX*(.15+.85*(st[8]||0)/99);
 /* 大会に関係のない、ふだんの力 */
 const est0=(st,l)=>{const o=plain0;plain0=true;try{return est(st,l)}finally{plain0=o}};
@@ -645,7 +645,7 @@ function est(st,l,rev=false,big=bigOn()){const a=bodyFx(abil(st),l),V=(rev?fxRev
 /* リレーはチーム4人の平均で見る */
 const estL=(l,rev,big)=>relay()&&l.tm?teamOf(l).reduce((a,q)=>a+est(q.st,q,rev,big),0)/4:est(l.st,l,rev,big);
 /* このレースで2つの能力が何秒きいたか */
-const fxText=r=>{const l=cap1(r),v=!!r.rev?.length,b=bigOn(),d=(n,x)=>`${n}で${max(.01,x).toFixed(2)}秒速くなった`;return[...(v?[d('逆襲',estL(l,false,b)-estL(l,true,b))]:[]),...(b&&estL(l,v,false)-estL(l,v,true)>=.005?[d('大舞台',estL(l,v,false)-estL(l,v,true))]:[])]};
+const fxText=r=>{const l=cap1(r),v=!!r.rev?.length,b=bigOn(),d=(n,x)=>`${n}で${max(.001,x).toFixed(3)}秒速くなった`;return[...(v?[d('逆襲',estL(l,false,b)-estL(l,true,b))]:[]),...(b&&estL(l,v,false)-estL(l,v,true)>=.001?[d('大舞台',estL(l,v,false)-estL(l,v,true))]:[])]};
 /* 目安タイムがtになる能力を作る。先行・平均・追いこみの色をつけ、全体の高さを探す */
 function autoStats(t){const X=[5+floor(random()*66),5+floor(random()*66)],q=floor(random()*3)-1,d=STATS.map((_,i)=>(random()-.5)*30+q*(i<3?-11:i==4||i==5?11:0)),at=m=>d.map((v,i)=>i>7?X[i-8]:Math.round(clamp(m+v,1,99)));let a=-40,b=140;for(let i=0;i<12;i++){const m=(a+b)/2;est(at(m))>t?a=m:b=m}return at((a+b)/2)}
 /* dt=時計の秒 → 選手の進み */
