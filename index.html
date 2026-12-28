@@ -304,7 +304,7 @@ const BEARDS=['なし','無精ひげ','口ひげ','あごひげ','フルひげ']
 const STATS=['反応','スタート','加速','最高速度','速度維持','スタミナ','安定感','勝負強さ','逆襲','大舞台'];
 const LIM=110,FORMS_N=11,
  // 逆襲と大舞台がなかったころの保存は能力が8つなので、足りないぶんを足す
- fit10=(a,v=50)=>{if(Array.isArray(a)&&a.length==8)a.push(v,v);return a},okSt=a=>Array.isArray(a)&&fit10(a).length==10&&a.every((v,i)=>v>=(i==3?-130:1)&&v<=(i==3?140:LIM));
+ fit10=(a,v=50)=>{if(Array.isArray(a)&&a.length==8)a.push(v,v);return a},okSt=a=>Array.isArray(a)&&fit10(a).length==10&&a.every((v,i)=>v>=(i==3?-130:1)&&v<=(i==3?200:LIM));
 /* 架空の選手名: 名字 / 男子の名前 / 女子の名前。NATIONSと同じ順 */
 const NAMES=['高瀬 森川 速水/颯太 陸/美咲 葵','グラント モリソン リード/デショーン マーロン/ケイラ シャニス','ウォーカー ヘイズ パーカー/ジェイデン マーカス/アリーヤ テイラー','ベネット クラーク ウォード/オリバー ジョージ/エミリー ソフィー','トレンブレ マクラウド ロイ/イーサン ノア/クロエ メーガン','ロッシ コンティ リッチ/マッテオ ルカ/ジュリア キアラ','モロー ルフェーブル ジラール/テオ ユーゴ/カミーユ レア','ベッカー シュルツ ヴォルフ/ヨナス フェリックス/レオニー ハンナ','アルメイダ ソウザ ロシャ/ラファエル チアゴ/ベアトリス ラリッサ','林 周 趙/浩然 俊傑/詩涵 雨桐','パク チェ ハン/ジフン ミンソク/ソヨン ジウ','ンコシ ボタ ドラミニ/タボ シポ/レラト ノムサ','アデバヨ オコエ イベ/チディ エメカ/アダ ンゴジ','キプロノ オチエン ムワンギ/ブライアン ケビン/マーシー ジョイ','モラパ セレツェ ケナ/カボ タト/ネオ ボイトゥメロ','メンサー オウス ボアテン/クワメ コフィ/アマ エフア','ハリス マッケイ ダルトン/ライリー クーパー/マチルダ ゾーイ','デブール ヴィッサー スミット/ダーン セム/サンネ ロッテ','ロール ナイルズ カートライト/デヴォン トレイ/タマラ ケイシー','シャルマ ナイル シン/アルジュン ロハン/プリヤ アニカ'].map(x=>x.split('/').map(y=>y.split(' ')));
 const nameOf=(nat,sex,a,b)=>{const N=NAMES[nat],f=N[0][a],q=N[1+sex][b];return{sn:f,name:nat==0||nat==9?f+q:nat==10?f+'・'+q:q+'・'+f}};
@@ -618,7 +618,7 @@ function abil(st,m=1){const[a,b,c,d,e,f,h,j]=st.map(v=>v/99),K=SEXK[me.sex];retu
    最高速度は能力で決めた値のまま、100mの合計はほぼ同じになる */
 function bodyFx(a,l){const b=l?.bd;if(!b)return a;const m=(b[0]-50)/50,k=(b[1]-47)/7;a.tau*=1-.035*m+.036*k;a.use*=1+.1*m-.03*k;a.x1-=2.5*m;a.fade=max(0,a.fade+.017*m-.02*k);const d=(b[3]??50)/50-1;a.lag-=.02*d;a.tau*=1+.014*d;a.sd*=1+.45*d;return a}
 /* 最高速度の能力は時速(km/h)で見せる。全力で走ると実際にほぼこの速さまで上がる */
-const kmh=v=>VTOP*SEXK[me.sex].top*mix(LO,HI,v/99)*3.6,fromKmh=k=>(k/3.6/VTOP/SEXK[me.sex].top-LO)/(HI-LO)*99,KMAX=()=>[45,39.5][me.sex],KMIN=()=>story()?18:[32,29][me.sex];
+const kmh=v=>VTOP*SEXK[me.sex].top*mix(LO,HI,v/99)*3.6,fromKmh=k=>(k/3.6/VTOP/SEXK[me.sex].top-LO)/(HI-LO)*99,KMAX=()=>[46,39.5][me.sex],KMIN=()=>story()?18:[32,29][me.sex];
 /* 能力の上限。99をこえると限界突破。最高速度は時速で決めるので、男子45.0・女子39.5km/hまで上がる */
 const cap=i=>i==3?fromKmh(KMAX()):LIM,ovr=(i,v)=>i!=3&&v>99;
 const statText=(i,v)=>i==3?kmh(v).toFixed(1):Math.round(v)+'',gain=(i,g)=>i==3?`+${(kmh(g)-kmh(0)).toFixed(1)}km/h`:'+'+g;
@@ -629,8 +629,8 @@ const phase=(a,x,ai)=>{const y=lx(x);return EV().k*(curved(x)?.985:1)*(DIST==200
 const airAt=x=>(x>=DIST-100?wind:0)+altm*ALTW,HX=.88;
 /* ふだんどおりに全力で走ったときの目安タイム(無風) */
 /* 大舞台: オリンピック、世界陸上、ダイヤモンドリーグで速くなる。逆襲: 前に負けた相手と同じレースなら、値が低くても必ず少し速くなる。
-   どちらも最高速度にかける。99で100mが約0.1秒速くなる */
-let plain0=false;const FX=.0115,bigOn=()=>!plain0&&['オリンピック','世界陸上','ダイヤモンドリーグ'].includes(cupName),
+   どちらも最高速度にかける。99で100mが約0.05秒速くなる */
+let plain0=false;const FX=.0058,bigOn=()=>!plain0&&['オリンピック','世界陸上','ダイヤモンドリーグ'].includes(cupName),
  fxBig=st=>1+FX*(st[9]||0)/99,fxRev=st=>1+FX*(.15+.85*(st[8]||0)/99);
 /* 大会に関係のない、ふだんの力 */
 const est0=(st,l)=>{const o=plain0;plain0=true;try{return est(st,l)}finally{plain0=o}};
@@ -957,7 +957,7 @@ const meetAt=w=>{const k=planAt(w);return k&&(can(k)?k:'trial')};
 let C=fresh(),menuV=9;
 /* 男子と女子は別々に育てる */
 const CKEY=()=>'dash100career'+(me.sex?'F':'');
-function loadC(){C=fresh();try{const c=JSON.parse(localStorage.getItem(CKEY())||'null');if(c&&[4,8,10].includes(c.st?.length)&&c.st.every(v=>v>=0&&v<=140)&&c.w>=1&&c.w<=24){C={...fresh(),...c};C.name=typeof c.name=='string'?c.name.slice(0,10):'';if(!(c.v>=3)){if(c.v!=2||C.best<9.58)C.best=null;C.v=3}if(C.st.length==4){const[a,b,c,d]=C.st,m=(a+b+c+d)/4;C.st=[a,a,b,c,(c+d)/2,d,m,m].map(v=>35+(v-22)*.8)}fit10(C.st,40);C.st=C.st.map((v,i)=>clamp(i==3?v:Math.round(v),1,cap(i)));C.v=4;}}catch{}}
+function loadC(){C=fresh();try{const c=JSON.parse(localStorage.getItem(CKEY())||'null');if(c&&[4,8,10].includes(c.st?.length)&&c.st.every(v=>v>=0&&v<=200)&&c.w>=1&&c.w<=24){C={...fresh(),...c};C.name=typeof c.name=='string'?c.name.slice(0,10):'';if(!(c.v>=3)){if(c.v!=2||C.best<9.58)C.best=null;C.v=3}if(C.st.length==4){const[a,b,c,d]=C.st,m=(a+b+c+d)/4;C.st=[a,a,b,c,(c+d)/2,d,m,m].map(v=>35+(v-22)*.8)}fit10(C.st,40);C.st=C.st.map((v,i)=>clamp(i==3?v:Math.round(v),1,cap(i)));C.v=4;}}catch{}}
 loadC();
 const keep=()=>{try{localStorage.setItem(CKEY(),JSON.stringify(C))}catch{}};
 /* 調子と疲労で速さが少し変わる */
