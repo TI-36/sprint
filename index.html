@@ -624,7 +624,7 @@ function abil(st,m=1){const[a,b,c,d,e,f,h,j]=st.map(v=>v/99),K=SEXK[me.sex];retu
    最高速度は能力で決めた値のまま、100mの合計はほぼ同じになる */
 function bodyFx(a,l){const b=l?.bd;if(!b)return a;const m=(b[0]-50)/50,k=(b[1]-47)/7;a.tau*=1-.035*m+.036*k;a.use*=1+.1*m-.03*k;a.x1-=2.5*m;a.fade=max(0,a.fade+.017*m-.02*k);const d=(b[3]??50)/50-1;a.lag-=.02*d;a.tau*=1+.014*d;a.sd*=1+.45*d;return a}
 /* 最高速度の能力は時速(km/h)で見せる。全力で走ると実際にほぼこの速さまで上がる */
-const kmh=v=>VTOP*SEXK[me.sex].top*mix(LO,HI,v/99)*3.6,fromKmh=k=>(k/3.6/VTOP/SEXK[me.sex].top-LO)/(HI-LO)*99,KMAX=()=>[46,39.5][me.sex],KMIN=()=>story()?18:[32,29][me.sex];
+const kmh=v=>VTOP*SEXK[me.sex].top*mix(LO,HI,v/99)*3.6,fromKmh=k=>(k/3.6/VTOP/SEXK[me.sex].top-LO)/(HI-LO)*99,KMAX=()=>[46.5,39.5][me.sex],KMIN=()=>story()?18:[32,29][me.sex];
 /* 能力の上限。99をこえると限界突破。最高速度は時速で決めるので、男子45.0・女子39.5km/hまで上がる */
 const cap=i=>i==3?fromKmh(KMAX()):LIM,ovr=(i,v)=>i!=3&&v>99;
 const statText=(i,v)=>i==3?kmh(v).toFixed(1):Math.round(v)+'',gain=(i,g)=>i==3?`+${(kmh(g)-kmh(0)).toFixed(1)}km/h`:'+'+g;
